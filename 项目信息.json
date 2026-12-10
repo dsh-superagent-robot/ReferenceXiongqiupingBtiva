@@ -1,0 +1,54 @@
+{
+  "app": {
+    "ad_position_id_list": [],
+    "app_customer_email": "xiongqiuping_dev@163.com",
+    "app_id": "6844418490",
+    "app_name": "实时翻译",
+    "app_name_en": "Live Translation",
+    "design_md_name": "",
+    "developer": "xiongqiuping",
+    "family_id": "qp",
+    "ip": "47.237.79.196",
+    "is_test": 1,
+    "is_topon_oversea": 1,
+    "is_upload_to_appstore": 0,
+    "latest_version": "1.0.0 (待同步)",
+    "privacy_url": "https://fuyixi.com/shishifanyi/privacy.html",
+    "requirement_name": "",
+    "requirements_path": "",
+    "sku": "com.translator.camera.clue",
+    "subscription": 1,
+    "subscription_share_group": "group.com.qiuping.qp",
+    "topon_app_id": "",
+    "topon_app_key": "",
+    "topon_enable": 0,
+    "youmeng_key": "69ae72fa9a7f376488887915"
+  },
+  "icon": {
+    "category": "参考,翻译",
+    "icon_name": "ReferenceXiongqiupingBtiva",
+    "icon_url": "http://121.41.113.67:8099/api/static/file/uploaded_icon/16a78c53d979ec709f28a45f6ccbf378_1796783851.jpg"
+  },
+  "subscriptions": [
+    {
+      "subscription_id": 3026,
+      "subscription_name": "Weekly Pro Pack",
+      "product_id": "com.translator.camera.clue.week.qp",
+      "price": "7.99",
+      "duration": "THREE_DAYS",
+      "is_onboarding": 0,
+      "is_default": 0,
+      "type": ""
+    },
+    {
+      "subscription_id": 3027,
+      "subscription_name": "Yearly Pro Pack",
+      "product_id": "com.translator.camera.clue.year.qp",
+      "price": "39.99",
+      "duration": "",
+      "is_onboarding": 0,
+      "is_default": 0,
+      "type": ""
+    }
+  ]
+}
