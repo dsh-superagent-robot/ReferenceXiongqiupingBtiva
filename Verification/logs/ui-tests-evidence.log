@@ -1,0 +1,385 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project ReferenceXiongqiupingBtiva.xcodeproj -scheme ReferenceXiongqiupingBtiva -destination "platform=iOS Simulator,name=iPhone 17 Pro" -derivedDataPath build/DerivedData -resultBundlePath build/EvidenceTests.xcresult CODE_SIGNING_ALLOWED=NO "-only-testing:ReferenceXiongqiupingBtivaUITests/RouteTests/test04_ChatReply" "-only-testing:ReferenceXiongqiupingBtivaUITests/RouteTests/test06_NewsChannelsAndArticle" "-only-testing:ReferenceXiongqiupingBtivaUITests/RouteTests/test07_SettingsThemeAndPaywall" "-only-testing:ReferenceXiongqiupingBtivaUITests/RouteTests/test09_ARPage" "-only-testing:ReferenceXiongqiupingBtivaUITests/RouteTests/test10_Onboarding"
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Writing result bundle at path:
+	/Users/bioc/rea-factory-workflow/projects/ReferenceXiongqiupingBtiva/build/EvidenceTests.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'ReferenceXiongqiupingBtivaUITests' in project 'ReferenceXiongqiupingBtiva'
+        ➜ Explicit dependency on target 'ReferenceXiongqiupingBtiva' in project 'ReferenceXiongqiupingBtiva'
+    Target 'ReferenceXiongqiupingBtiva' in project 'ReferenceXiongqiupingBtiva'
+        ➜ Explicit dependency on target 'LiveTranslationWatch' in project 'ReferenceXiongqiupingBtiva'
+    Target 'LiveTranslationWatch' in project 'ReferenceXiongqiupingBtiva' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/SDKs/WatchSimulator27.0.sdk /Users/bioc/rea-factory-workflow/projects/ReferenceXiongqiupingBtiva/build/DerivedData/SDKStatCaches.noindex/watchsimulator27.0-24R360-c50668d93734557a32a78b937f5ceaf1.sdkstatcache
+    cd /Users/bioc/rea-factory-workflow/projects/ReferenceXiongqiupingBtiva/ReferenceXiongqiupingBtiva.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/SDKs/WatchSimulator27.0.sdk -o /Users/bioc/rea-factory-workflow/projects/ReferenceXiongqiupingBtiva/build/DerivedData/SDKStatCaches.noindex/watchsimulator27.0-24R360-c50668d93734557a32a78b937f5ceaf1.sdkstatcache
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk /Users/bioc/rea-factory-workflow/projects/ReferenceXiongqiupingBtiva/build/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache
+    cd /Users/bioc/rea-factory-workflow/projects/ReferenceXiongqiupingBtiva/ReferenceXiongqiupingBtiva.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -o /Users/bioc/rea-factory-workflow/projects/ReferenceXiongqiupingBtiva/build/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-35d3147121984ba087c28d913653d626.sdkstatcache
+
+PruneExplicitPrecompiledModules /Users/bioc/rea-factory-workflow/projects/ReferenceXiongqiupingBtiva/build/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/bioc/rea-factory-workflow/projects/ReferenceXiongqiupingBtiva/build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/bioc/rea-factory-workflow/projects/ReferenceXiongqiupingBtiva/build/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+2026-12-10 11:41:37.649 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:41:39.324443+0800 ReferenceXiongqiupingBtivaUITests-Runner[1013:28858440] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-10 11:41:41.640.
+Test Suite 'ReferenceXiongqiupingBtivaUITests.xctest' started at 2026-12-10 11:41:41.641.
+Test Suite 'RouteTests' started at 2026-12-10 11:41:41.641.
+Test Case '-[ReferenceXiongqiupingBtivaUITests.RouteTests test04_ChatReply]' started.
+    t =     0.00s Start Test at 2026-12-10 11:41:41.642
+    t =     0.05s Set Up
+    t =     0.06s     Open com.translator.camera.clue
+    t =     0.06s         Launch com.translator.camera.clue
+2026-12-10 11:41:41.877 xcodebuild[956:28857914] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 11:41:41.877 xcodebuild[956:28857914] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-10 11:41:41.905 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+objc[1013]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.wajl6d/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x102b60398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.wajl6d/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106428310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.88s             Setting up automation session
+    t =     3.07s             Wait for com.translator.camera.clue to idle
+    t =     5.30s     Waiting 12.0s for "home-translate" Button to exist
+    t =     6.32s         Checking `Expect predicate `existsNoRetry == 1` for object "home-translate" Button`
+    t =     6.32s             Checking existence of `"home-translate" Button`
+    t =     6.50s Waiting 6.0s for "menuButton" Button to exist
+    t =     7.53s     Checking `Expect predicate `existsNoRetry == 1` for object "menuButton" Button`
+    t =     7.53s         Checking existence of `"menuButton" Button`
+    t =     7.59s Tap "menuButton" Button
+    t =     7.59s     Wait for com.translator.camera.clue to idle
+    t =     7.59s     Find the "menuButton" Button
+    t =     7.61s     Check for interrupting elements affecting "menuButton" Button
+    t =     7.68s     Synthesize event
+    t =     8.01s     Wait for com.translator.camera.clue to idle
+    t =     8.01s Waiting 5.0s for "sideMenu-chat" Button to exist
+    t =     9.04s     Checking `Expect predicate `existsNoRetry == 1` for object "sideMenu-chat" Button`
+    t =     9.04s         Checking existence of `"sideMenu-chat" Button`
+    t =     9.09s Find the "sideMenu-chat" Button
+    t =     9.13s Tap "sideMenu-chat" Button
+    t =     9.13s     Wait for com.translator.camera.clue to idle
+    t =     9.13s     Find the "sideMenu-chat" Button
+    t =     9.16s     Check for interrupting elements affecting "sideMenu-chat" Button
+    t =     9.18s     Synthesize event
+    t =     9.46s     Wait for com.translator.camera.clue to idle
+    t =     9.48s Waiting 6.0s for "有什么可以帮你？" StaticText to exist
+    t =    10.51s     Checking `Expect predicate `existsNoRetry == 1` for object "有什么可以帮你？" StaticText`
+    t =    10.51s         Checking existence of `"有什么可以帮你？" StaticText`
+    t =    10.74s Added attachment named 'chat-empty'
+    t =    10.74s Waiting 5.0s for "chatInput" TextField to exist
+    t =    11.76s     Checking `Expect predicate `existsNoRetry == 1` for object "chatInput" TextField`
+    t =    11.76s         Checking existence of `"chatInput" TextField`
+    t =    11.80s Tap "chatInput" TextField
+    t =    11.80s     Wait for com.translator.camera.clue to idle
+    t =    11.80s     Find the "chatInput" TextField
+    t =    11.82s     Check for interrupting elements affecting "chatInput" TextField
+    t =    11.83s     Synthesize event
+    t =    12.12s     Wait for com.translator.camera.clue to idle
+    t =    12.65s Type '你好' into "chatInput" TextField
+    t =    12.65s     Wait for com.translator.camera.clue to idle
+    t =    12.95s     Find the "chatInput" TextField
+    t =    13.02s     Check for interrupting elements affecting "chatInput" TextField
+    t =    13.04s     Synthesize event
+    t =    13.28s     Wait for com.translator.camera.clue to idle
+    t =    13.39s Tap "chatSend" Button
+    t =    13.39s     Wait for com.translator.camera.clue to idle
+    t =    13.73s     Find the "chatSend" Button
+    t =    13.77s     Check for interrupting elements affecting "chatSend" Button
+    t =    13.79s     Synthesize event
+    t =    14.07s     Wait for com.translator.camera.clue to idle
+    t =    14.10s Waiting 12.0s for StaticText (First Match) to exist
+    t =    15.12s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    15.12s         Checking existence of `StaticText (First Match)`
+    t =    15.27s Added attachment named 'chat-reply'
+    t =    15.27s Tear Down
+    t =    15.27s     Terminate com.translator.camera.clue:1064
+2026-12-10 11:41:56.924 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:41:56.925 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:41:56.926 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+Test Case '-[ReferenceXiongqiupingBtivaUITests.RouteTests test04_ChatReply]' passed (16.439 seconds).
+Test Case '-[ReferenceXiongqiupingBtivaUITests.RouteTests test06_NewsChannelsAndArticle]' started.
+    t =     0.00s Start Test at 2026-12-10 11:41:58.083
+    t =     0.03s Set Up
+    t =     0.03s     Open com.translator.camera.clue
+    t =     0.03s         Launch com.translator.camera.clue
+2026-12-10 11:41:58.118 xcodebuild[956:28857914] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 11:41:58.118 xcodebuild[956:28857914] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-10 11:41:58.127 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     0.24s             Setting up automation session
+    t =     1.51s             Wait for com.translator.camera.clue to idle
+    t =     2.79s     Waiting 12.0s for "home-translate" Button to exist
+    t =     3.82s         Checking `Expect predicate `existsNoRetry == 1` for object "home-translate" Button`
+    t =     3.82s             Checking existence of `"home-translate" Button`
+    t =     3.91s Waiting 6.0s for "menuButton" Button to exist
+    t =     4.93s     Checking `Expect predicate `existsNoRetry == 1` for object "menuButton" Button`
+    t =     4.94s         Checking existence of `"menuButton" Button`
+    t =     4.99s Tap "menuButton" Button
+    t =     4.99s     Wait for com.translator.camera.clue to idle
+    t =     4.99s     Find the "menuButton" Button
+    t =     5.02s     Check for interrupting elements affecting "menuButton" Button
+    t =     5.04s     Synthesize event
+    t =     5.33s     Wait for com.translator.camera.clue to idle
+    t =     5.34s Waiting 5.0s for "sideMenu-news" Button to exist
+    t =     6.37s     Checking `Expect predicate `existsNoRetry == 1` for object "sideMenu-news" Button`
+    t =     6.37s         Checking existence of `"sideMenu-news" Button`
+    t =     6.44s Find the "sideMenu-news" Button
+    t =     6.48s Tap "sideMenu-news" Button
+    t =     6.48s     Wait for com.translator.camera.clue to idle
+    t =     6.48s     Find the "sideMenu-news" Button
+    t =     6.51s     Check for interrupting elements affecting "sideMenu-news" Button
+    t =     6.53s     Synthesize event
+    t =     6.82s     Wait for com.translator.camera.clue to idle
+    t =     6.82s Waiting 6.0s for "还没有选择频道" StaticText to exist
+    t =     7.85s     Checking `Expect predicate `existsNoRetry == 1` for object "还没有选择频道" StaticText`
+    t =     7.85s         Checking existence of `"还没有选择频道" StaticText`
+    t =     7.98s Added attachment named 'news-empty'
+    t =     7.98s Tap "选择频道" Button
+    t =     7.98s     Wait for com.translator.camera.clue to idle
+    t =     7.98s     Find the "选择频道" Button
+    t =     7.99s     Check for interrupting elements affecting "选择频道" Button
+    t =     7.99s     Synthesize event
+    t =     8.28s     Wait for com.translator.camera.clue to idle
+    t =     8.75s Waiting 6.0s for "Associated Press" StaticText to exist
+    t =     9.77s     Checking `Expect predicate `existsNoRetry == 1` for object "Associated Press" StaticText`
+    t =     9.77s         Checking existence of `"Associated Press" StaticText`
+    t =     9.84s Tap "Associated Press" StaticText
+    t =     9.84s     Wait for com.translator.camera.clue to idle
+    t =     9.84s     Find the "Associated Press" StaticText
+    t =     9.86s     Check for interrupting elements affecting "Associated Press" StaticText
+    t =     9.89s     Synthesize event
+    t =    10.17s     Wait for com.translator.camera.clue to idle
+    t =    10.17s Tap "完成" Button
+    t =    10.17s     Wait for com.translator.camera.clue to idle
+    t =    10.17s     Find the "完成" Button
+    t =    10.21s     Check for interrupting elements affecting "完成" Button
+    t =    10.23s     Synthesize event
+    t =    10.52s     Wait for com.translator.camera.clue to idle
+    t =    10.88s Waiting 8.0s for "多座城市试行周末无车日以减少污染" StaticText to exist
+    t =    11.91s     Checking `Expect predicate `existsNoRetry == 1` for object "多座城市试行周末无车日以减少污染" StaticText`
+    t =    11.91s         Checking existence of `"多座城市试行周末无车日以减少污染" StaticText`
+    t =    12.06s Added attachment named 'news-feed'
+    t =    12.06s Tap "多座城市试行周末无车日以减少污染" StaticText
+    t =    12.06s     Wait for com.translator.camera.clue to idle
+    t =    12.06s     Find the "多座城市试行周末无车日以减少污染" StaticText
+    t =    12.07s     Check for interrupting elements affecting "多座城市试行周末无车日以减少污染" StaticText
+    t =    12.08s     Synthesize event
+    t =    12.47s     Wait for com.translator.camera.clue to idle
+    t =    12.92s Waiting 6.0s for "新闻阅读" StaticText to exist
+    t =    13.94s     Checking `Expect predicate `existsNoRetry == 1` for object "新闻阅读" StaticText`
+    t =    13.94s         Checking existence of `"新闻阅读" StaticText`
+    t =    14.10s Added attachment named 'news-article'
+    t =    14.11s Tear Down
+    t =    14.11s     Terminate com.translator.camera.clue:1271
+2026-12-10 11:42:12.203 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:42:12.204 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:42:12.205 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+Test Case '-[ReferenceXiongqiupingBtivaUITests.RouteTests test06_NewsChannelsAndArticle]' passed (15.181 seconds).
+Test Case '-[ReferenceXiongqiupingBtivaUITests.RouteTests test07_SettingsThemeAndPaywall]' started.
+    t =     0.00s Start Test at 2026-12-10 11:42:13.264
+    t =     0.02s Set Up
+    t =     0.02s     Open com.translator.camera.clue
+    t =     0.02s         Launch com.translator.camera.clue
+2026-12-10 11:42:13.289 xcodebuild[956:28857914] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 11:42:13.289 xcodebuild[956:28857914] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-10 11:42:13.299 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     0.23s             Setting up automation session
+    t =     1.44s             Wait for com.translator.camera.clue to idle
+    t =     2.71s     Waiting 12.0s for "home-translate" Button to exist
+    t =     3.73s         Checking `Expect predicate `existsNoRetry == 1` for object "home-translate" Button`
+    t =     3.73s             Checking existence of `"home-translate" Button`
+    t =     3.84s Waiting 6.0s for "menuButton" Button to exist
+    t =     4.87s     Checking `Expect predicate `existsNoRetry == 1` for object "menuButton" Button`
+    t =     4.87s         Checking existence of `"menuButton" Button`
+    t =     4.91s Tap "menuButton" Button
+    t =     4.91s     Wait for com.translator.camera.clue to idle
+    t =     4.92s     Find the "menuButton" Button
+    t =     4.95s     Check for interrupting elements affecting "menuButton" Button
+    t =     4.99s     Synthesize event
+    t =     5.33s     Wait for com.translator.camera.clue to idle
+    t =     5.33s Waiting 5.0s for "sideMenu-settings" Button to exist
+    t =     6.36s     Checking `Expect predicate `existsNoRetry == 1` for object "sideMenu-settings" Button`
+    t =     6.37s         Checking existence of `"sideMenu-settings" Button`
+    t =     6.42s Find the "sideMenu-settings" Button
+    t =     6.46s Tap "sideMenu-settings" Button
+    t =     6.46s     Wait for com.translator.camera.clue to idle
+    t =     6.46s     Find the "sideMenu-settings" Button
+    t =     6.49s     Check for interrupting elements affecting "sideMenu-settings" Button
+    t =     6.51s     Synthesize event
+    t =     6.79s     Wait for com.translator.camera.clue to idle
+    t =     7.11s Waiting 8.0s for "settingsMembership" Button to exist
+    t =     8.13s     Checking `Expect predicate `existsNoRetry == 1` for object "settingsMembership" Button`
+    t =     8.13s         Checking existence of `"settingsMembership" Button`
+    t =     8.30s Added attachment named 'settings-main'
+    t =     8.30s Tap "settingsRow-主题" Button
+    t =     8.30s     Wait for com.translator.camera.clue to idle
+    t =     8.30s     Find the "settingsRow-主题" Button
+    t =     8.33s     Check for interrupting elements affecting "settingsRow-主题" Button
+    t =     8.35s     Synthesize event
+    t =     8.64s     Wait for com.translator.camera.clue to idle
+    t =     9.13s Waiting 6.0s for "外观模式" StaticText to exist
+    t =    10.16s     Checking `Expect predicate `existsNoRetry == 1` for object "外观模式" StaticText`
+    t =    10.16s         Checking existence of `"外观模式" StaticText`
+    t =    10.31s Added attachment named 'settings-theme'
+    t =    10.31s Tap Button (First Match)
+    t =    10.31s     Wait for com.translator.camera.clue to idle
+    t =    10.31s     Find the Button (First Match)
+    t =    10.32s     Check for interrupting elements affecting "BackButton" Button
+    t =    10.33s     Synthesize event
+    t =    10.62s     Wait for com.translator.camera.clue to idle
+    t =    10.95s Tap "settingsMembership" Button
+    t =    10.95s     Wait for com.translator.camera.clue to idle
+    t =    10.96s     Find the "settingsMembership" Button
+    t =    11.00s     Check for interrupting elements affecting "settingsMembership" Button
+    t =    11.03s     Synthesize event
+    t =    11.31s     Wait for com.translator.camera.clue to idle
+    t =    11.78s Waiting 8.0s for "paywallClose" Button to exist
+    t =    12.79s     Checking `Expect predicate `existsNoRetry == 1` for object "paywallClose" Button`
+    t =    12.79s         Checking existence of `"paywallClose" Button`
+    t =    12.95s Added attachment named 'paywall-fullscreen'
+    t =    12.95s Tap "paywallClose" Button
+    t =    12.95s     Wait for com.translator.camera.clue to idle
+    t =    12.95s     Find the "paywallClose" Button
+    t =    12.99s     Check for interrupting elements affecting "paywallClose" Button
+    t =    13.02s     Synthesize event
+    t =    13.30s     Wait for com.translator.camera.clue to idle
+    t =    13.65s Tear Down
+    t =    13.65s     Terminate com.translator.camera.clue:1444
+2026-12-10 11:42:26.934 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:42:26.935 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:42:26.935 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+Test Case '-[ReferenceXiongqiupingBtivaUITests.RouteTests test07_SettingsThemeAndPaywall]' passed (14.730 seconds).
+Test Case '-[ReferenceXiongqiupingBtivaUITests.RouteTests test09_ARPage]' started.
+    t =     0.00s Start Test at 2026-12-10 11:42:27.994
+    t =     0.02s Set Up
+    t =     0.02s     Open com.translator.camera.clue
+    t =     0.02s         Launch com.translator.camera.clue
+2026-12-10 11:42:28.020 xcodebuild[956:28857914] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 11:42:28.020 xcodebuild[956:28857914] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-10 11:42:28.028 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     0.23s             Setting up automation session
+    t =     1.44s             Wait for com.translator.camera.clue to idle
+    t =     2.77s     Waiting 12.0s for "home-translate" Button to exist
+    t =     3.80s         Checking `Expect predicate `existsNoRetry == 1` for object "home-translate" Button`
+    t =     3.80s             Checking existence of `"home-translate" Button`
+    t =     3.88s Waiting 6.0s for "menuButton" Button to exist
+    t =     4.91s     Checking `Expect predicate `existsNoRetry == 1` for object "menuButton" Button`
+    t =     4.91s         Checking existence of `"menuButton" Button`
+    t =     4.97s Tap "menuButton" Button
+    t =     4.97s     Wait for com.translator.camera.clue to idle
+    t =     4.97s     Find the "menuButton" Button
+    t =     5.00s     Check for interrupting elements affecting "menuButton" Button
+    t =     5.01s     Synthesize event
+    t =     5.31s     Wait for com.translator.camera.clue to idle
+    t =     5.32s Waiting 5.0s for "sideMenu-ar" Button to exist
+    t =     6.34s     Checking `Expect predicate `existsNoRetry == 1` for object "sideMenu-ar" Button`
+    t =     6.34s         Checking existence of `"sideMenu-ar" Button`
+    t =     6.41s Find the "sideMenu-ar" Button
+    t =     6.45s Tap "sideMenu-ar" Button
+    t =     6.45s     Wait for com.translator.camera.clue to idle
+    t =     6.45s     Find the "sideMenu-ar" Button
+    t =     6.48s     Check for interrupting elements affecting "sideMenu-ar" Button
+    t =     6.50s     Synthesize event
+    t =     6.78s     Wait for com.translator.camera.clue to idle
+    t =     6.78s Waiting 8.0s for "此设备暂不支持 AR" StaticText to exist
+    t =     7.80s     Checking `Expect predicate `existsNoRetry == 1` for object "此设备暂不支持 AR" StaticText`
+    t =     7.80s         Checking existence of `"此设备暂不支持 AR" StaticText`
+    t =     7.92s Added attachment named 'ar-unsupported'
+    t =     7.92s Tear Down
+    t =     7.92s     Terminate com.translator.camera.clue:1716
+2026-12-10 11:42:35.920 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:42:35.920 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:42:35.921 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+Test Case '-[ReferenceXiongqiupingBtivaUITests.RouteTests test09_ARPage]' passed (8.966 seconds).
+Test Case '-[ReferenceXiongqiupingBtivaUITests.RouteTests test10_Onboarding]' started.
+    t =     0.00s Start Test at 2026-12-10 11:42:36.961
+    t =     0.02s Set Up
+    t =     0.03s     Open com.translator.camera.clue
+    t =     0.03s         Launch com.translator.camera.clue
+2026-12-10 11:42:36.989 xcodebuild[956:28857914] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 11:42:36.990 xcodebuild[956:28857914] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-10 11:42:36.997 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     0.23s             Setting up automation session
+    t =     1.42s             Wait for com.translator.camera.clue to idle
+    t =     2.73s     Waiting 12.0s for "home-translate" Button to exist
+    t =     3.75s         Checking `Expect predicate `existsNoRetry == 1` for object "home-translate" Button`
+    t =     3.77s             Checking existence of `"home-translate" Button`
+    t =     3.83s Terminate com.translator.camera.clue:1849
+2026-12-10 11:42:40.800 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:42:40.801 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:42:40.802 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     4.88s Open com.translator.camera.clue
+    t =     4.89s     Launch com.translator.camera.clue
+2026-12-10 11:42:41.847 xcodebuild[956:28857914] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 11:42:41.847 xcodebuild[956:28857914] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-10 11:42:41.852 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     5.09s         Setting up automation session
+    t =     6.26s         Wait for com.translator.camera.clue to idle
+    t =     7.64s Waiting 8.0s for "onboardingSkip" Button to exist
+    t =     8.67s     Checking `Expect predicate `existsNoRetry == 1` for object "onboardingSkip" Button`
+    t =     8.67s         Checking existence of `"onboardingSkip" Button`
+    t =     8.85s Added attachment named 'onboarding-welcome'
+    t =     8.85s Tap "onboardingContinue" Button
+    t =     8.85s     Wait for com.translator.camera.clue to idle
+    t =     8.85s     Find the "onboardingContinue" Button
+    t =     8.88s     Check for interrupting elements affecting "onboardingContinue" Button
+    t =     8.89s     Synthesize event
+    t =     9.20s     Wait for com.translator.camera.clue to idle
+    t =     9.20s Waiting 8.0s for "解锁全部翻译能力" StaticText to exist
+    t =    10.24s     Checking `Expect predicate `existsNoRetry == 1` for object "解锁全部翻译能力" StaticText`
+    t =    10.24s         Checking existence of `"解锁全部翻译能力" StaticText`
+    t =    10.41s Added attachment named 'onboarding-subscription'
+    t =    10.41s Tap "onboardingSkip" Button
+    t =    10.41s     Wait for com.translator.camera.clue to idle
+    t =    10.41s     Find the "onboardingSkip" Button
+    t =    10.44s     Check for interrupting elements affecting "onboardingSkip" Button
+    t =    10.46s     Synthesize event
+    t =    10.75s     Wait for com.translator.camera.clue to idle
+    t =    10.75s Waiting 8.0s for "home-translate" Button to exist
+    t =    11.77s     Checking `Expect predicate `existsNoRetry == 1` for object "home-translate" Button`
+    t =    11.77s         Checking existence of `"home-translate" Button`
+    t =    11.83s Tear Down
+    t =    11.83s     Terminate com.translator.camera.clue:1901
+2026-12-10 11:42:48.796 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:42:48.797 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:42:48.797 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+Test Case '-[ReferenceXiongqiupingBtivaUITests.RouteTests test10_Onboarding]' passed (12.894 seconds).
+Test Suite 'RouteTests' passed at 2026-12-10 11:42:49.855.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 68.210 (68.215) seconds
+Test Suite 'ReferenceXiongqiupingBtivaUITests.xctest' passed at 2026-12-10 11:42:49.859.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 68.210 (68.218) seconds
+Test Suite 'Selected tests' passed at 2026-12-10 11:42:49.860.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 68.210 (68.220) seconds
+2026-12-10 11:42:49.919 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:42:49.920 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:42:49.922 xcodebuild[956:28857914] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 11:42:50.193 xcodebuild[956:28857914] [MT] IDETestOperationsObserverDebug: 72.595 elapsed -- Testing started completed.
+2026-12-10 11:42:50.193 xcodebuild[956:28857914] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-10 11:42:50.193 xcodebuild[956:28857914] [MT] IDETestOperationsObserverDebug: 72.595 sec, +72.595 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/bioc/rea-factory-workflow/projects/ReferenceXiongqiupingBtiva/build/EvidenceTests.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

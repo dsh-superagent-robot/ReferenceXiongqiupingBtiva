@@ -16,3 +16,6 @@ Pods/
 **/Pods/
 Podfile.lock
 **/Podfile.lock
+
+# local build logs
+/build-*.log
