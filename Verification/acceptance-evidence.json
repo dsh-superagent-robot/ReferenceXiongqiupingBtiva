@@ -1,0 +1,324 @@
+{
+  "sourceCommit": "21c50460f3b35dbc9b158e450c777feaf0f4fa58",
+  "checks": [
+    {
+      "id": "build-ios",
+      "kind": "build",
+      "requirement": "可构建的原生 iOS 应用（Xcode 27.1 / iOS 27.1 模拟器）",
+      "status": "passed",
+      "evidence": ["Verification/logs/build-ios.log"]
+    },
+    {
+      "id": "build-watchos",
+      "kind": "build",
+      "requirement": "Apple Watch 目标可构建并内嵌到主 App",
+      "status": "passed",
+      "evidence": ["Verification/logs/build-watch.log"]
+    },
+    {
+      "id": "ui-tests",
+      "kind": "output",
+      "requirement": "真实入口 UI 回归：10 项核心流程 + PDF 导出 + 最终冒烟",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/ui-tests.log",
+        "Verification/logs/ui-tests-evidence.log",
+        "Verification/logs/ui-test-pdf.log",
+        "Verification/logs/ui-test-smoke.log"
+      ]
+    },
+    {
+      "id": "route-home-translate",
+      "kind": "route",
+      "requirement": "首页「文本翻译」进入翻译页并产出译文",
+      "entry": "首页「文本翻译」",
+      "expectedTarget": "翻译页并显示译文「你好，你好吗？」",
+      "observedTarget": "翻译页，显示译文、音译与语境信息",
+      "status": "passed",
+      "evidence": ["Verification/logs/ui-tests.log", "Verification/screenshots/translate-result.png"]
+    },
+    {
+      "id": "route-camera-entry",
+      "kind": "route",
+      "requirement": "侧边栏「相机」进入相机取景页；无摄像头时降级",
+      "entry": "侧边栏「相机」",
+      "expectedTarget": "相机取景页；模拟器显示无相机降级与相册/示例入口",
+      "observedTarget": "相机取景页与「相机不可用」降级层",
+      "status": "passed",
+      "evidence": ["Verification/logs/ui-tests.log", "Verification/screenshots/camera-unavailable.png"]
+    },
+    {
+      "id": "route-camera-crop-ocr",
+      "kind": "route",
+      "requirement": "示例图片进入四角裁剪页，点击翻译后识别并产出译文",
+      "entry": "相机页「示例」→ 裁剪页「翻译」",
+      "expectedTarget": "裁剪页 → OCR 翻译结果面板",
+      "observedTarget": "裁剪页 → 结果面板（识别文本 + 译文 + 朗读）",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/ui-tests.log",
+        "Verification/screenshots/camera-crop.png",
+        "Verification/screenshots/camera-ocr-result.png"
+      ]
+    },
+    {
+      "id": "route-chat-entry",
+      "kind": "route",
+      "requirement": "侧边栏「AI 助手」进入聊天页并产生本地回复",
+      "entry": "侧边栏「AI 助手」",
+      "expectedTarget": "聊天页，发送「你好」后出现回复",
+      "observedTarget": "聊天页，回复、操作图标与追问条可见",
+      "status": "passed",
+      "evidence": ["Verification/logs/ui-tests.log", "Verification/screenshots/chat-empty.png", "Verification/screenshots/chat-reply.png"]
+    },
+    {
+      "id": "route-history-reading",
+      "kind": "route",
+      "requirement": "侧边栏「历史」进入历史列表，打开记录进入阅读模式",
+      "entry": "侧边栏「历史」→ 历史记录行",
+      "expectedTarget": "历史列表 → 阅读模式",
+      "observedTarget": "历史列表 → 阅读模式（含复制/收藏/删除/分享/朗读入口）",
+      "status": "passed",
+      "evidence": ["Verification/logs/ui-tests.log", "Verification/screenshots/history-populated.png", "Verification/screenshots/reading-mode.png"]
+    },
+    {
+      "id": "route-news",
+      "kind": "route",
+      "requirement": "侧边栏「新闻」进入空态，选择频道后加载列表并打开文章",
+      "entry": "侧边栏「新闻」→ 选择频道 → Associated Press → 文章",
+      "expectedTarget": "新闻空态 → 双语列表 → 文章详情",
+      "observedTarget": "新闻空态 → 双语列表 → 文章详情",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/ui-tests.log",
+        "Verification/screenshots/news-empty.png",
+        "Verification/screenshots/news-feed.png",
+        "Verification/screenshots/news-article.png"
+      ]
+    },
+    {
+      "id": "route-settings-theme",
+      "kind": "route",
+      "requirement": "侧边栏「设置」进入设置主页并打开主题页",
+      "entry": "侧边栏「设置」→「主题」",
+      "expectedTarget": "设置主页 → 主题页",
+      "observedTarget": "设置主页 → 主题页（外观模式与两套主题）",
+      "status": "passed",
+      "evidence": ["Verification/logs/ui-tests.log", "Verification/screenshots/settings-main.png", "Verification/screenshots/settings-theme.png"]
+    },
+    {
+      "id": "route-paywall-fullscreen",
+      "kind": "route",
+      "requirement": "从会员中心进入订阅页必须全屏，关闭后返回",
+      "entry": "设置页会员卡「实时翻译会员」",
+      "expectedTarget": "全屏订阅页，可关闭返回设置",
+      "observedTarget": "全屏订阅页，含关闭入口与套餐列表",
+      "status": "passed",
+      "evidence": ["Verification/logs/ui-tests.log", "Verification/screenshots/paywall-fullscreen.png"]
+    },
+    {
+      "id": "route-conversation",
+      "kind": "route",
+      "requirement": "侧边栏「对话」进入对话页并显示模式选择",
+      "entry": "侧边栏「对话」",
+      "expectedTarget": "对话翻译页 + 模式选择覆盖层",
+      "observedTarget": "对话翻译页 + 免提/手动模式选择",
+      "status": "passed",
+      "evidence": ["Verification/logs/ui-tests.log", "Verification/screenshots/conversation-mode.png", "Verification/screenshots/conversation-empty.png"]
+    },
+    {
+      "id": "route-ar",
+      "kind": "route",
+      "requirement": "侧边栏「AR 翻译」进入 AR 页；不支持 AR 时显示降级",
+      "entry": "侧边栏「AR 翻译」",
+      "expectedTarget": "AR 翻译页（模拟器降级页）",
+      "observedTarget": "AR 翻译页，显示「此设备暂不支持 AR」与拍照入口",
+      "status": "passed",
+      "evidence": ["Verification/logs/ui-tests.log", "Verification/screenshots/ar-unsupported.png"]
+    },
+    {
+      "id": "route-onboarding",
+      "kind": "route",
+      "requirement": "首次启动引导 + 订阅页合计不超过 3 页",
+      "entry": "首次启动",
+      "expectedTarget": "2 页引导（欢迎 + 订阅），可跳过",
+      "observedTarget": "2 页引导：欢迎页与订阅页，可跳过并进入首页",
+      "status": "passed",
+      "evidence": ["Verification/logs/ui-tests.log", "Verification/screenshots/onboarding-welcome.png", "Verification/screenshots/onboarding-subscription.png"]
+    },
+    {
+      "id": "route-pdf-export",
+      "kind": "route",
+      "requirement": "设置页「导出全部 PDF」生成 PDF 并打开分享面板",
+      "entry": "设置 →「导出全部 PDF」",
+      "expectedTarget": "PDF 生成后打开系统分享面板",
+      "observedTarget": "系统分享面板出现",
+      "status": "passed",
+      "evidence": ["Verification/logs/ui-test-pdf.log", "Verification/screenshots/pdf-share-sheet.png"]
+    },
+    {
+      "id": "visual-home",
+      "kind": "visual",
+      "requirement": "首页区域顺序、卡片对齐、中文文案、图标与最近记录可见性",
+      "page": "首页",
+      "state": "populated",
+      "aspects": {"layout": "passed", "typography": "passed", "icons": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": ["Verification/screenshots/home-populated.png", "Verification/logs/screenshot-ocr.txt"]
+    },
+    {
+      "id": "visual-translate-result",
+      "kind": "visual",
+      "requirement": "翻译结果卡：译文、音译、免责声明、语境信息、反馈与工具条可见",
+      "page": "文本翻译",
+      "state": "translated",
+      "aspects": {"layout": "passed", "typography": "passed", "icons": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": ["Verification/screenshots/translate-result.png", "Verification/logs/screenshot-ocr.txt"]
+    },
+    {
+      "id": "visual-camera-result",
+      "kind": "visual",
+      "requirement": "摄像头结果面板：语言标题、译文与音译、朗读/复制/分享/历史入口",
+      "page": "拍照翻译",
+      "state": "ocr-result",
+      "aspects": {"layout": "passed", "typography": "passed", "icons": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": ["Verification/screenshots/camera-ocr-result.png", "Verification/logs/screenshot-ocr.txt"]
+    },
+    {
+      "id": "visual-news",
+      "kind": "visual",
+      "requirement": "新闻列表卡片、来源/时间、双语标题与文章详情布局",
+      "page": "新闻阅读",
+      "state": "populated",
+      "aspects": {"layout": "passed", "typography": "passed", "icons": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": ["Verification/screenshots/news-feed.png", "Verification/screenshots/news-article.png", "Verification/logs/screenshot-ocr.txt"]
+    },
+    {
+      "id": "visual-settings",
+      "kind": "visual",
+      "requirement": "设置主页分组、开关/跳转行、主题页预览与选中态",
+      "page": "设置",
+      "state": "default",
+      "aspects": {"layout": "passed", "typography": "passed", "icons": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": ["Verification/screenshots/settings-main.png", "Verification/screenshots/settings-theme.png", "Verification/logs/screenshot-ocr.txt"]
+    },
+    {
+      "id": "visual-paywall",
+      "kind": "visual",
+      "requirement": "全屏订阅页：权益、套餐、价格、继续/恢复/关闭入口",
+      "page": "会员中心",
+      "state": "fullscreen",
+      "aspects": {"layout": "passed", "typography": "passed", "icons": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": ["Verification/screenshots/paywall-fullscreen.png", "Verification/logs/screenshot-ocr.txt"]
+    },
+    {
+      "id": "visual-onboarding",
+      "kind": "visual",
+      "requirement": "引导页与订阅页合计 2 页，文案与套餐可见",
+      "page": "首次引导",
+      "state": "page-1-and-2",
+      "aspects": {"layout": "passed", "typography": "passed", "icons": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": ["Verification/screenshots/onboarding-welcome.png", "Verification/screenshots/onboarding-subscription.png", "Verification/logs/screenshot-ocr.txt"]
+    },
+    {
+      "id": "output-translation",
+      "kind": "output",
+      "requirement": "文本翻译实际输出「你好，你好吗？」并显示本地引擎来源",
+      "status": "passed",
+      "evidence": ["Verification/logs/ui-tests.log", "Verification/screenshots/translate-result.png"]
+    },
+    {
+      "id": "output-persistence",
+      "kind": "output",
+      "requirement": "翻译结果写入本地记录（含语言、来源、语境信息、收藏与时间字段）",
+      "status": "passed",
+      "evidence": ["Verification/runtime-translations.json"]
+    },
+    {
+      "id": "output-watch-embed",
+      "kind": "output",
+      "requirement": "Watch 目标构建并内嵌到主 App 的 Watch 目录",
+      "status": "passed",
+      "evidence": ["Verification/logs/build-watch.log", "Verification/logs/build-ios.log"]
+    },
+    {
+      "id": "deeplink-routing",
+      "kind": "route",
+      "requirement": "12 条自定义深链路由（referencexqp://…）",
+      "entry": "referencexqp://news",
+      "expectedTarget": "新闻页",
+      "observedTarget": "未能在模拟器中稳定唤起前台页面",
+      "status": "unverified",
+      "evidence": ["Verification/README.md"]
+    },
+    {
+      "id": "storekit-purchase",
+      "kind": "output",
+      "requirement": "StoreKit 2 购买、恢复购买与会员权益",
+      "status": "unverified",
+      "evidence": ["Verification/README.md"]
+    },
+    {
+      "id": "camera-hardware-ocr",
+      "kind": "output",
+      "requirement": "真实后置摄像头拍摄、闪光/画质切换与系统相册落盘",
+      "status": "unverified",
+      "evidence": ["Verification/README.md"]
+    },
+    {
+      "id": "ar-runtime-detection",
+      "kind": "output",
+      "requirement": "ARKit 会话、逐帧文字检测与 3D 卡片",
+      "status": "unverified",
+      "evidence": ["Verification/README.md"]
+    },
+    {
+      "id": "speech-hardware",
+      "kind": "output",
+      "requirement": "真实麦克风语音识别与双向对话朗读",
+      "status": "unverified",
+      "evidence": ["Verification/README.md"]
+    },
+    {
+      "id": "watch-runtime",
+      "kind": "output",
+      "requirement": "Watch App 运行态与语音/听写翻译",
+      "status": "unverified",
+      "evidence": ["Verification/README.md"]
+    },
+    {
+      "id": "watch-complication",
+      "kind": "output",
+      "requirement": "表盘 Complication（7 家族）",
+      "status": "unverified",
+      "evidence": ["Verification/README.md"]
+    },
+    {
+      "id": "facetime-shareplay",
+      "kind": "output",
+      "requirement": "FaceTime / SharePlay 通话内实时翻译",
+      "status": "unverified",
+      "evidence": ["Verification/README.md"]
+    },
+    {
+      "id": "cloud-services",
+      "kind": "output",
+      "requirement": "Google/Microsoft 翻译、云端 OCR、AI 对话、OpenAI TTS 与新闻 API",
+      "status": "unverified",
+      "evidence": ["Verification/README.md"]
+    },
+    {
+      "id": "app-icon-switch",
+      "kind": "output",
+      "requirement": "19 个备选 App 图标实际切换",
+      "status": "unverified",
+      "evidence": ["Verification/README.md"]
+    }
+  ]
+}
