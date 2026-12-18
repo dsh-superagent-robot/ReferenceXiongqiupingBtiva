@@ -1,51 +1,195 @@
-# Xcodegen 示例配置（带注释）
-# 说明：所有 `{...}` 占位符必须替换为项目实际值
-# 路径说明：`ReferenceXiongqiupingBtiva` 为项目根目录下的源码目录名；`ReferenceXiongqiupingBtiva/Info.plist` 为相对项目根目录的文件路径（建议直接用 `ReferenceXiongqiupingBtiva/Info.plist`）
-name: ReferenceXiongqiupingBtiva # 工程名称
+name: ReferenceXiongqiupingBtiva
 
 options:
-  bundleIdPrefix: com.translator.camera # Bundle ID 前缀，最终与 PRODUCT_BUNDLE_IDENTIFIER 组合
+  bundleIdPrefix: com.translator.camera
   deploymentTarget:
-    iOS: "16.0" # 最低系统版本
-  xcodeVersion: "15.0" # 建议使用的 Xcode 版本
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
   generateEmptyDirectories: true
 
 settings:
   base:
-    PRODUCT_BUNDLE_IDENTIFIER: com.translator.camera.clue # 应用 Bundle ID（可用 com.translator.camera.clue 模板）
-    VERSIONING_SYSTEM: "apple-generic" # 版本控制系统
-    INFOPLIST_KEY_CFBundleVersion: "$(CURRENT_PROJECT_VERSION)" # 构建版本写入 Info.plist
-    CURRENT_PROJECT_VERSION: "1" # 构建号
-    MARKETING_VERSION: "1.0.0" # 版本号
-    SWIFT_VERSION: "5.9" # Swift 版本
-    ASSETCATALOG_COMPILER_APPICON_NAME: "AppIcon" # AppIcon 资产组名称
-
-# Target 定义
-# 可以按需添加多个 targets
+    PRODUCT_BUNDLE_IDENTIFIER: com.translator.camera.clue
+    VERSIONING_SYSTEM: apple-generic
+    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0.0"
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    TARGETED_DEVICE_FAMILY: "1"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
 
 targets:
   ReferenceXiongqiupingBtiva:
-    type: application # target 类型
-    platform: iOS # 平台
+    type: application
+    platform: iOS
     sources:
-      - path: ReferenceXiongqiupingBtiva # 源码目录
+      - path: Sources
         excludes:
-          - "**/.DS_Store" # 排除系统文件
+          - "**/.DS_Store"
     settings:
       base:
-        INFOPLIST_FILE: ReferenceXiongqiupingBtiva/Info.plist # Info.plist 路径
-        PRODUCT_NAME: "$(TARGET_NAME)" # 产品名称
-        TARGETED_DEVICE_FAMILY: "1" # 固定仅支持 iPhone；禁止改成 2 或 1,2
+        INFOPLIST_FILE: Sources/Resources/Info.plist
+        PRODUCT_NAME: "$(TARGET_NAME)"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_EMIT_LOC_STRINGS: YES
+        ENABLE_PREVIEWS: YES
+        CODE_SIGN_ENTITLEMENTS: Sources/Resources/ReferenceXiongqiupingBtiva.entitlements
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: "AppIcon-Amber AppIcon-CoralPink AppIcon-Cyan AppIcon-DarkGray AppIcon-Emerald AppIcon-Gold AppIcon-Indigo AppIcon-Lavender AppIcon-LightGreen AppIcon-Lime AppIcon-Midnight AppIcon-Pink AppIcon-Pride AppIcon-Purple AppIcon-Ruby AppIcon-Sunset AppIcon-Tangerine AppIcon-Trans AppIcon-Turquoise"
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: ""
+        ARCHS[sdk=iphonesimulator*]: x86_64
+        ONLY_ACTIVE_ARCH: NO
     info:
-      path: ReferenceXiongqiupingBtiva/Info.plist # Info.plist 路径（与上面保持一致）
+      path: Sources/Resources/Info.plist
       properties:
-        CFBundleDisplayName: "实时翻译"
+        CFBundleDisplayName: 实时翻译
+        CFBundleName: 实时翻译
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleDevelopmentRegion: zh-Hans
+        CFBundleLocalizations:
+          - zh-Hans
+        LSApplicationCategoryType: public.app-category.reference
+        ITSAppUsesNonExemptEncryption: false
+        UIRequiresFullScreen: true
+        UIUserInterfaceStyle: Automatic
         UILaunchScreen:
-          UIColorName: LaunchScreenBackground # 启动屏背景色资产
-        UIUserInterfaceStyle: Light # 强制浅色模式
+          UIColorName: LaunchScreenBackground
         UISupportedInterfaceOrientations:
-          - UIInterfaceOrientationPortrait # iPhone 竖屏
+          - UIInterfaceOrientationPortrait
+        UIApplicationSupportsIndirectInputEvents: true
         NSAppTransportSecurity:
-          NSAllowsArbitraryLoads: true # 允许非 HTTPS（必须）
+          NSAllowsArbitraryLoads: true
+        NSCameraUsageDescription: 用于拍照翻译、实时画面翻译和扫描图片中的文字。
+        NSMicrophoneUsageDescription: 用于语音翻译和双语对话翻译时录制并识别你的语音。
+        NSSpeechRecognitionUsageDescription: 用于把你的语音转换成文字，以完成语音翻译。
+        NSPhotoLibraryUsageDescription: 用于从相册选择需要翻译的图片。
+        NSPhotoLibraryAddUsageDescription: 用于把翻译后的图片保存到你的相册。
+        CFBundleAlternateIcons:
+          AppIcon-Amber:
+            CFBundleIconFiles:
+              - AppIcon-Amber
+            UIPrerenderedIcon: false
+          AppIcon-CoralPink:
+            CFBundleIconFiles:
+              - AppIcon-CoralPink
+            UIPrerenderedIcon: false
+          AppIcon-Cyan:
+            CFBundleIconFiles:
+              - AppIcon-Cyan
+            UIPrerenderedIcon: false
+          AppIcon-DarkGray:
+            CFBundleIconFiles:
+              - AppIcon-DarkGray
+            UIPrerenderedIcon: false
+          AppIcon-Emerald:
+            CFBundleIconFiles:
+              - AppIcon-Emerald
+            UIPrerenderedIcon: false
+          AppIcon-Gold:
+            CFBundleIconFiles:
+              - AppIcon-Gold
+            UIPrerenderedIcon: false
+          AppIcon-Indigo:
+            CFBundleIconFiles:
+              - AppIcon-Indigo
+            UIPrerenderedIcon: false
+          AppIcon-Lavender:
+            CFBundleIconFiles:
+              - AppIcon-Lavender
+            UIPrerenderedIcon: false
+          AppIcon-LightGreen:
+            CFBundleIconFiles:
+              - AppIcon-LightGreen
+            UIPrerenderedIcon: false
+          AppIcon-Lime:
+            CFBundleIconFiles:
+              - AppIcon-Lime
+            UIPrerenderedIcon: false
+          AppIcon-Midnight:
+            CFBundleIconFiles:
+              - AppIcon-Midnight
+            UIPrerenderedIcon: false
+          AppIcon-Pink:
+            CFBundleIconFiles:
+              - AppIcon-Pink
+            UIPrerenderedIcon: false
+          AppIcon-Pride:
+            CFBundleIconFiles:
+              - AppIcon-Pride
+            UIPrerenderedIcon: false
+          AppIcon-Purple:
+            CFBundleIconFiles:
+              - AppIcon-Purple
+            UIPrerenderedIcon: false
+          AppIcon-Ruby:
+            CFBundleIconFiles:
+              - AppIcon-Ruby
+            UIPrerenderedIcon: false
+          AppIcon-Sunset:
+            CFBundleIconFiles:
+              - AppIcon-Sunset
+            UIPrerenderedIcon: false
+          AppIcon-Tangerine:
+            CFBundleIconFiles:
+              - AppIcon-Tangerine
+            UIPrerenderedIcon: false
+          AppIcon-Trans:
+            CFBundleIconFiles:
+              - AppIcon-Trans
+            UIPrerenderedIcon: false
+          AppIcon-Turquoise:
+            CFBundleIconFiles:
+              - AppIcon-Turquoise
+            UIPrerenderedIcon: false
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Editor
+            CFBundleURLName: com.translator.camera.clue.deeplink
+            CFBundleURLSchemes:
+              - refxtranslate
+          - CFBundleTypeRole: Editor
+            CFBundleURLName: com.translator.camera.clue.keyboard
+            CFBundleURLSchemes:
+              - refxtranslatekeyboard
+
+  ReferenceXiongqiupingBtivaWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: WatchSources
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.translator.camera.clue.watchkitapp
+        PRODUCT_NAME: 实时翻译
+        TARGETED_DEVICE_FAMILY: "4"
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: WatchSources/Info.plist
+        WATCHOS_DEPLOYMENT_TARGET: "9.0"
+    info:
+      path: WatchSources/Info.plist
+      properties:
+        CFBundleDisplayName: 实时翻译
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.translator.camera.clue
+        WKRunsIndependentlyOfCompanionApp: true
+        WKWatchOnly: false
+        NSMicrophoneUsageDescription: 用于语音翻译时录制并识别你的语音。
+        NSSpeechRecognitionUsageDescription: 用于把你的语音转换成文字，以完成语音翻译。
+        CLKComplicationPrincipalClass: "$(PRODUCT_MODULE_NAME).WatchComplicationLTR"
+        CLKComplicationSupportedFamilies:
+          - CLKComplicationFamilyCircularSmall
+          - CLKComplicationFamilyExtraLarge
+          - CLKComplicationFamilyGraphicBezel
+          - CLKComplicationFamilyGraphicCircular
+          - CLKComplicationFamilyGraphicCorner
+          - CLKComplicationFamilyModularSmall
+          - CLKComplicationFamilyUtilitarianSmall

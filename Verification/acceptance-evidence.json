@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "project": "ReferenceXiongqiupingBtiva",
+  "architecture": "MicrokernelModules (planN)",
+  "generatedAt": "2026-12-18T18:36:10",
+  "build": {
+    "simulator": {
+      "command": "xcodebuild -workspace ReferenceXiongqiupingBtiva.xcworkspace -scheme ReferenceXiongqiupingBtiva -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/DerivedData CODE_SIGNING_ALLOWED=NO build",
+      "result": "BUILD SUCCEEDED",
+      "note": "GoogleMLKit 8.0.0 的 Pod 架构限制 simulator 为 x86_64；设备切片为 arm64。"
+    },
+    "device": {
+      "command": "xcodebuild -workspace ReferenceXiongqiupingBtiva.xcworkspace -scheme ReferenceXiongqiupingBtiva -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath .build/DeviceDerivedData CODE_SIGNING_ALLOWED=NO build",
+      "result": "BUILD SUCCEEDED"
+    },
+    "watch": {
+      "command": "xcodebuild -workspace ReferenceXiongqiupingBtiva.xcworkspace -scheme ReferenceXiongqiupingBtivaWatch -configuration Debug -sdk watchos -destination 'generic/platform=watchOS' -derivedDataPath .build/WatchDerivedData CODE_SIGNING_ALLOWED=NO build",
+      "result": "BUILD SUCCEEDED"
+    },
+    "extensionValidation": {
+      "command": "python3 Verification/verify-app-extensions.py --app .build/DerivedData/Build/Products/Debug-iphonesimulator/ReferenceXiongqiupingBtiva.app",
+      "result": "status=passed",
+      "extensions": [],
+      "mainBundleId": "com.translator.camera.clue",
+      "mainDeviceFamily": [
+        1
+      ]
+    }
+  },
+  "dependencies": {
+    "manager": "CocoaPods",
+    "pods": [
+      "GoogleMLKit/Translate 8.0.0",
+      "GoogleMLKit/TextRecognition 8.0.0"
+    ],
+    "installResult": "pod install completed; Podfile.lock generated"
+  },
+  "apiVerification": [
+    {
+      "api": "火山引擎文本翻译",
+      "endpoint": "POST /huoshan/common/request",
+      "result": "HTTP 200; Base64 解码后 code=0; 应用端到端 你好，世界 -> Hello world"
+    },
+    {
+      "api": "AI 配置获取",
+      "endpoint": "POST /common/security/third-party/config/deepseek",
+      "result": "AES-256-CBC 解密成功 code=0; 获取 provider/model 配置，未写入凭据"
+    },
+    {
+      "api": "AI 对话 SSE",
+      "endpoint": "chat/completions stream=true",
+      "result": "应用内流式展示 reasoning_content 与 content，回答完成并生成追问，额度扣减"
+    },
+    {
+      "api": "AI 多模型翻译",
+      "endpoint": "POST /ai/trans",
+      "result": "code=0; Hello world -> 你好，世界。"
+    },
+    {
+      "api": "AI 语法/写作非 SSE",
+      "endpoint": "POST :8110/ai/question + /ai/answer",
+      "result": "链路可解密并返回结果，但响应 model 字段为 gpt4omini，按固定规则未接入，改用配置下发的 DeepSeek 通道"
+    },
+    {
+      "api": "百度图片翻译",
+      "endpoint": "POST /baidu/security/token + https://fanyi-api.baidu.com/api/trans/sdk/picture",
+      "result": "动态凭证解密成功; error_code=0; sumSrc/sumDst、pasteImg、content 逐块 dst/points 均解析成功; 测试图片 900x500 返回 1 个文字块"
+    },
+    {
+      "api": "Google MLKit 离线翻译",
+      "result": "Pod 8.0.0 安装并编译链接成功; 离线语言包页面可读取四态并展示下载/删除/不支持状态; 真机断网翻译未验证"
+    }
+  ],
+  "staticChecks": {
+    "architectureHeaderInAllSwiftFiles": true,
+    "loginOrRegistrationEntry": false,
+    "gptModelOptionsOrCallsInSource": false,
+    "genericCodeSigningDisabledSetting": false,
+    "mainDeviceFamily": [
+      1
+    ],
+    "watchDeviceFamily": [
+      4
+    ],
+    "mainBundleIdMatchesProjectInfo": true,
+    "watchBundleId": "com.translator.camera.clue.watchkitapp",
+    "alternateAppIconsCompiled": 19,
+    "semanticColors": 37,
+    "onboardingPages": 3,
+    "sharePlayEntitlement": true,
+    "appGroup": "group.com.qiuping.qp"
+  },
+  "screenshots": [
+    "Verification/Screenshots/onboarding-1.jpg",
+    "Verification/Screenshots/onboarding-2.jpg",
+    "Verification/Screenshots/onboarding-3.jpg",
+    "Verification/Screenshots/home.jpg",
+    "Verification/Screenshots/translate-result-2.jpg",
+    "Verification/Screenshots/translate-ai.jpg",
+    "Verification/Screenshots/chat-result.jpg",
+    "Verification/Screenshots/history.jpg",
+    "Verification/Screenshots/settings.jpg",
+    "Verification/Screenshots/paywall.jpg",
+    "Verification/Screenshots/paywall-se.jpg",
+    "Verification/Screenshots/offline.jpg",
+    "Verification/Screenshots/icons.jpg",
+    "Verification/Screenshots/shareplay.jpg"
+  ],
+  "limitationsFile": "功能调整清单.md",
+  "note": "所有凭据值未写入本文件或源码。运行期真机项目见功能调整清单.md 第15节。"
+}

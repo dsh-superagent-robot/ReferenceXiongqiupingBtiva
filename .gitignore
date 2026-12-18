@@ -8,6 +8,7 @@ xcuserdata/
 node_modules/
 dist/
 build/
+.build/
 coverage/
 #SVN
 .svn
@@ -15,8 +16,7 @@ coverage/
 #CocoaPod
 Pods/
 **/Pods/
-Podfile.lock
-**/Podfile.lock
+*.xcodeproj
 
 # Factory project defaults
 /build/

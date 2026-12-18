@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "status": "passed",
+  "app": ".build/DerivedData/Build/Products/Debug-iphonesimulator/ReferenceXiongqiupingBtiva.app",
+  "mainBundleId": "com.translator.camera.clue",
+  "expectedMainBundleId": "com.translator.camera.clue",
+  "mainDeviceFamily": [
+    1
+  ],
+  "extensions": [],
+  "errors": []
+}
