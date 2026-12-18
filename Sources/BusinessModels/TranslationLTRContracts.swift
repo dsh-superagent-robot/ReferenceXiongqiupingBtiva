@@ -234,7 +234,6 @@ enum QuotaLTRFeature: String, CaseIterable, Sendable {
     case contextualLTR
     case writingLTR
     case chatLTR
-    case arLTR
 
     var quotaLTRDailyLimit: Int {
         switch self {
@@ -242,7 +241,6 @@ enum QuotaLTRFeature: String, CaseIterable, Sendable {
         case .contextualLTR: return 3
         case .writingLTR: return 5
         case .chatLTR: return 10
-        case .arLTR: return 5
         }
     }
 
@@ -252,7 +250,6 @@ enum QuotaLTRFeature: String, CaseIterable, Sendable {
         case .contextualLTR: return "语境信息"
         case .writingLTR: return "写作工具"
         case .chatLTR: return "AI 对话"
-        case .arLTR: return "实时翻译"
         }
     }
 }

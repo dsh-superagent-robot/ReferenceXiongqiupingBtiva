@@ -41,28 +41,25 @@ final class ChatLTRViewModel: ObservableObject {
         guard !textLTR.isEmpty else { return }
         guard !isStreamingLTR else { return }
         guard let membershipLTR else { return }
-        guard membershipLTR.consumeLTR(.chatLTR) else {
-            membershipLTR.presentPaywallLTR(sourceLTRValue: "chat")
-            return
+        membershipLTR.requestAccessLTR(featureLTRValue: .chatLTR, sourceLTRValue: "chat") { [weak self] in
+            guard let self else { return }
+            self.inputLTR = ""
+            self.followUpsLTR = []
+            self.messagesLTR.append(ChatLTRMessage(roleLTRValue: .userLTR, contentLTRValue: textLTR))
+            self.startStreamLTR()
         }
-        inputLTR = ""
-        followUpsLTR = []
-        let userMessageLTR = ChatLTRMessage(roleLTRValue: .userLTR, contentLTRValue: textLTR)
-        messagesLTR.append(userMessageLTR)
-        startStreamLTR()
     }
 
     func sendFollowUpLTR(_ textLTR: String) {
         guard !isStreamingLTR else { return }
         guard let membershipLTR else { return }
-        guard membershipLTR.consumeLTR(.chatLTR) else {
-            membershipLTR.presentPaywallLTR(sourceLTRValue: "chat")
-            return
+        membershipLTR.requestAccessLTR(featureLTRValue: .chatLTR, sourceLTRValue: "chat") { [weak self] in
+            guard let self else { return }
+            self.usedFollowUpsLTR.insert(textLTR)
+            self.followUpsLTR = []
+            self.messagesLTR.append(ChatLTRMessage(roleLTRValue: .userLTR, contentLTRValue: textLTR))
+            self.startStreamLTR()
         }
-        usedFollowUpsLTR.insert(textLTR)
-        followUpsLTR = []
-        messagesLTR.append(ChatLTRMessage(roleLTRValue: .userLTR, contentLTRValue: textLTR))
-        startStreamLTR()
     }
 
     func retryLTR(_ messageIDLTR: UUID) {

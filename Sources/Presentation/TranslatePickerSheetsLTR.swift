@@ -146,7 +146,10 @@ struct ModelPickerLTRSheet: View {
                                 dismissLTR()
                                 Task {
                                     try? await Task.sleep(nanoseconds: 350_000_000)
-                                    membershipLTR.presentPaywallLTR(sourceLTRValue: "model")
+                                    membershipLTR.requestEntitlementLTR(sourceLTRValue: "model") {
+                                        selectedModelLTR = modelLTR
+                                        onSelectLTR(modelLTR)
+                                    }
                                 }
                                 return
                             }

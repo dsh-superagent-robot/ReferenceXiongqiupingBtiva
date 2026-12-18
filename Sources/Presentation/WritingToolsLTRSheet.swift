@@ -48,15 +48,6 @@ struct WritingToolsLTRSheet: View {
                     }
                     if let errorMessageLTR {
                         LTRInlineError(messageLTR: errorMessageLTR)
-                        if !membershipLTR.isProLTR {
-                            LTRSecondaryButton(titleLTR: "开通会员，无限改写", symbolLTR: "crown.fill") {
-                                dismissLTR()
-                                Task {
-                                    try? await Task.sleep(nanoseconds: 350_000_000)
-                                    membershipLTR.presentPaywallLTR(sourceLTRValue: "writing")
-                                }
-                            }
-                        }
                     }
                 }
                 .padding(.horizontal, 18)
@@ -242,10 +233,6 @@ struct WritingToolsLTRSheet: View {
             return
         }
         guard !isGeneratingLTR else { return }
-        guard membershipLTR.consumeLTR(.writingLTR) else {
-            errorMessageLTR = "今日免费改写次数已用完，开通会员后可无限使用。"
-            return
-        }
         errorMessageLTR = nil
         isGeneratingLTR = true
         let previousLTR = isRegenerateLTR ? resultTextLTR : outputsLTR.last

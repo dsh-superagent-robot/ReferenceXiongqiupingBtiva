@@ -166,7 +166,10 @@ struct ModelSettingsLTRScreen: View {
                     ForEach(TranslationLTRModel.allCases) { modelLTR in
                         Button {
                             if modelLTR.modelLTRIsPremium && !membershipLTR.isProLTR {
-                                membershipLTR.presentPaywallLTR(sourceLTRValue: "model")
+                                membershipLTR.requestEntitlementLTR(sourceLTRValue: "model") {
+                                    selectedModelLTR = modelLTR
+                                    UserDefaults.standard.set(modelLTR.rawValue, forKey: "translationModel")
+                                }
                                 return
                             }
                             selectedModelLTR = modelLTR

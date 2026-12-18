@@ -337,7 +337,7 @@ struct HomeLTRScreen: View {
                     Text("解锁无限 AI 能力")
                         .font(.system(size: 15, weight: .bold))
                         .foregroundStyle(.white)
-                    Text("无限对话、语境信息与实时翻译")
+                    Text("无限对话、语境信息与实时画面翻译")
                         .font(.system(size: 12))
                         .foregroundStyle(.white.opacity(0.8))
                 }

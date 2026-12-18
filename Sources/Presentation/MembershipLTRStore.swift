@@ -75,6 +75,22 @@ final class MembershipLTRStore: ObservableObject {
         actionLTR()
     }
 
+    func requestEntitlementLTR(
+        sourceLTRValue: String,
+        actionLTR: @escaping @MainActor () -> Void
+    ) {
+        if isProLTR {
+            actionLTR()
+            return
+        }
+        pendingActionLTR = actionLTR
+        pendingFeatureLTR = nil
+        didResumeLTR = false
+        resumeOnDismissLTR = false
+        paywallSourceLTR = sourceLTRValue
+        isPaywallPresentedLTR = true
+    }
+
     func presentPaywallLTR(sourceLTRValue: String) {
         paywallSourceLTR = sourceLTRValue
         pendingActionLTR = nil
@@ -85,6 +101,7 @@ final class MembershipLTRStore: ObservableObject {
     }
 
     func markPurchaseSucceededLTR() {
+        isProLTR = true
         resumeOnDismissLTR = true
     }
 

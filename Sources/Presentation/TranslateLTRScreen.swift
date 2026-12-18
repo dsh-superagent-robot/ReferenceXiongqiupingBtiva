@@ -124,6 +124,7 @@ struct TranslateLTRScreen: View {
         }
         .sheet(isPresented: $showModelPickerLTR) {
             ModelPickerLTRSheet(selectedModelLTR: $selectedModelLTR) { modelLTR in
+                selectedModelLTR = modelLTR
                 UserDefaults.standard.set(modelLTR.rawValue, forKey: "translationModel")
             }
         }

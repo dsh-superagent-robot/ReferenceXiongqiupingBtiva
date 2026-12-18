@@ -190,7 +190,7 @@ struct SubscriptionLTRContent: View {
         VStack(alignment: .leading, spacing: compactLTR ? 5 : 7) {
             benefitRowLTR("无限 AI 译文、语境信息与音译")
             benefitRowLTR("无限 AI 对话与写作工具")
-            benefitRowLTR("实时画面翻译与每日更高额度")
+            benefitRowLTR("实时画面翻译与优先体验")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 14)

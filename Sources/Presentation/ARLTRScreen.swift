@@ -453,7 +453,6 @@ struct ARLTRScreen: View {
     @State private var cameraDeniedLTR = false
     @State private var selectedCardLTR: ARCardLTR?
     @State private var coordinatorLTR = ARSceneCoordinatorLTR()
-    @State private var quotaCheckedLTR = false
 
     private var targetLanguageLTR: LanguageLTR {
         LanguageLTRCatalog.normalizedTargetLTR(targetCodeLTR)
@@ -506,14 +505,6 @@ struct ARLTRScreen: View {
         }
         .onDisappear {
             coordinatorLTR.detachLTR()
-        }
-        .task {
-            guard !quotaCheckedLTR else { return }
-            quotaCheckedLTR = true
-            if !membershipLTR.consumeLTR(.arLTR) {
-                membershipLTR.presentPaywallLTR(sourceLTRValue: "ar")
-                navigationLTR.popLTR()
-            }
         }
     }
 
