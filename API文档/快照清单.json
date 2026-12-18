@@ -1,0 +1,886 @@
+{
+  "version": 1,
+  "projectName": "ReferenceXiongqiupingBtiva",
+  "sourceDir": "/Users/bioc/Documents/GitHub/AITemplate/Prompt/factory/通用/API文档",
+  "inputSha256": "24195b79f5ea3d2779c7073ffc36033bf2d1d9d60a85bd6847371deff595ce7c",
+  "files": [
+    {
+      "path": "翻译/百度图片翻译.md",
+      "sha256": "b04216bcb6637e7be454ca6eca9dad6abe44066459a26fbc4132dfb6cb277ccd"
+    },
+    {
+      "path": "翻译/谷歌离线翻译.md",
+      "sha256": "b29fe447c0b1df8bb5ee0fc3e8f156e72c63bacbeb24730e8369545019f0582d"
+    },
+    {
+      "path": "翻译/火山引擎翻译.md",
+      "sha256": "a939c1658162fb1a8882f2d2023cc5e11841f000e3e9e3455143378229a9d9b1"
+    },
+    {
+      "path": "翻译/键盘翻译-自翻自插.md",
+      "sha256": "5a41e3204fd7bc5539a72597493a21bb9f62d49494540c6d2c8938c735410d53"
+    },
+    {
+      "path": "翻译/离线语音识别.md",
+      "sha256": "b0c7947df5569b0f7bd9f91b085ce051d37d89a973629a6ba5b0c7efb1d8520a"
+    },
+    {
+      "path": "翻译/实时拍照翻译（AR相机翻译）.md",
+      "sha256": "1ec5b99cdd1944063994a64531f45c172c9d5e36e3edbbaf9136b6ca78887f71"
+    },
+    {
+      "path": "翻译/AI多模型文本翻译.md",
+      "sha256": "1c31c4501c0e23b5cbc4b6aab63dfec9332d467e4343987b87e8037adb280db9"
+    },
+    {
+      "path": "翻译/AI语法纠错.md",
+      "sha256": "771e7f3eb0c23a290185533d00f79d2cced78317ae3291833706a614078edd8d"
+    },
+    {
+      "path": "媒体/阿里OSS-CocoaPods接入指南.md",
+      "sha256": "dcfe2d0b5dc2f7bbe33260e688d93207d52f0ac008e139cf3efc0114b6976060"
+    },
+    {
+      "path": "其他/挽留体系.md",
+      "sha256": "6d512ed6704248d33269e7e5be0f3dadcc17da7647da25fbd6f77e10cdafb04d"
+    },
+    {
+      "path": "其他/AI问答.md",
+      "sha256": "6fa7f03606c68041b4825582381d8b5cec189b81de6c8a488dd73a1377d1849a"
+    },
+    {
+      "path": "其他/AI问答非SSE版.md",
+      "sha256": "fd0f5ea0a2c0ee256b3ea2235bdfa1af932f6046676773d718f7f85e22695e94"
+    }
+  ],
+  "mapping": {
+    "mappings": [
+      {
+        "requirement": "【req-3，需求 L691–L1130】首页 Translate 主流程与在线文本翻译（§5.2、§5.11）",
+        "reason": "默认在线文本翻译按火山引擎接口；长文本分片、超时、并发及错误分类由客户端适配，主机和签名按项目配置读取，不沿用示例值。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-3，需求 L691–L1130】离线翻译与语言包插卡（§5.2 离线插卡、§5.13）",
+        "reason": "按指定 Google ML Kit 端侧方案接入 Pod、模型下载与语言包管理；离线、网络降级继续使用该引擎，不提高系统门槛或更换引擎。",
+        "documents": [
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-3，需求 L691–L1130】翻译模型选择与模型按钮（§5.9、§5.14 model_selection_*）",
+        "reason": "按所选模型提交翻译任务，模型名称、图标及付费标识由配置下发；默认在线模型用火山，清单排除 GPT 系列。",
+        "documents": [
+          "翻译/AI多模型文本翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-3，需求 L691–L1130】AI 译文变体、重新生成、语境信息、音译（§5.5、§5.6、§6.1–6.5）",
+        "reason": "四类能力共用 SSE；该文档提供 AI 提问、通用解密与第三方配置获取。按 §6.2 传用户标识和时间戳，分别拼装提示词并解析流式结果，模型排除 GPT。",
+        "documents": [
+          "其他/AI问答.md"
+        ]
+      },
+      {
+        "requirement": "【req-3，需求 L691–L1130】写作工具改写、纠错、回复（§5.2 AI 改写、§6.6）",
+        "reason": "AI 提问接口承载纠错、润色类生成；写作工具的 proofread、rewrite、reply 按动作枚举复用，结果写回输入框。",
+        "documents": [
+          "翻译/AI语法纠错.md"
+        ]
+      },
+      {
+        "requirement": "【req-4，需求 L1131–L1583】§6.6.3 提示词硬约束：翻译/重生成/fixGrammar（1131-1150）",
+        "reason": "翻译与重新生成按多模型文本翻译接口，fixGrammar 按语法纠错/润色接口；语言、语气、长度及“全新变体”约束需写入对应请求的提示词字段，并以原文复核。",
+        "documents": [
+          "翻译/AI多模型文本翻译.md",
+          "翻译/AI语法纠错.md"
+        ]
+      },
+      {
+        "requirement": "【req-4，需求 L1131–L1583】§6.8 建议词 AI 生成、翻译与条数校验（1190-1215）",
+        "reason": "建议词先生成后翻译：短文本生成走 AI 问答非流式接口，再按默认火山引擎文本翻译；返回条数与 `ai_suggestions_*` 配置值比对，配置来源统一复核。",
+        "documents": [
+          "其他/AI问答非SSE版.md",
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-4，需求 L1131–L1583】§7.1-7.6 AI 对话六类请求、SSE、追问与重试（1218-1375）",
+        "reason": "reply/群聊（Air-AI-Chat-Id）与 SSE 分块解析按 AI 问答流式文档；translate/regenerate 按多模型文本翻译；proofread/tone/length 按语法纠错接口；追问复用聊天网络层，重试复用同一请求。",
+        "documents": [
+          "其他/AI问答.md",
+          "翻译/AI多模型文本翻译.md",
+          "翻译/AI语法纠错.md"
+        ]
+      },
+      {
+        "requirement": "【req-4，需求 L1131–L1583】§8.7-8.8 OCR 文本翻译与相机结果（1490-1560）",
+        "reason": "OCR 识别后的文本按默认在线翻译引擎火山引擎提交；相机链路未单列翻译引擎，按全局默认处理，接口细节以原文复核。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-5，需求 L1584–L2003】§8.6.4 相机取景、裁剪与识别中的流程",
+        "reason": "取景和裁剪后的图像翻译，按实时拍照翻译文档接入相机采集、检测与结果链路；图像翻译请求和响应按百度图片翻译原文。",
+        "documents": [
+          "翻译/实时拍照翻译（AR相机翻译）.md",
+          "翻译/百度图片翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-5，需求 L1584–L2003】§8.8.2 相机结果页的译文与音译展示",
+        "reason": "结果页使用图片翻译返回的译文；需要补充翻译的文本通过火山引擎文本翻译处理。音译字段以接口实际返回为准，不另造参数。",
+        "documents": [
+          "翻译/百度图片翻译.md",
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-5，需求 L1584–L2003】§9 AR 实时翻译的会话、检测循环与卡片翻译",
+        "reason": "AR 会话、帧节流、检测框与卡片，以及文本、物体两种触发方式，按 AR 相机翻译文档实现；卡片文本翻译通过火山引擎。付费门槛与额度原文指向 §14，未明确前按权益判断。",
+        "documents": [
+          "翻译/实时拍照翻译（AR相机翻译）.md",
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-5，需求 L1584–L2003】§10.1-10.2 单向语音与实时识别",
+        "reason": "识别文本的翻译通过火山引擎；语音识别按原文使用 Apple 系统框架。原文 OpenAI 云端通路未给出模型，固定规则禁止 GPT 系列，未确认前不接入。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-7，需求 L2357–L2744】12.1-12.5 离线语言包入口、下载/删除三态、端上优先与断网降级",
+        "reason": "按文档接入 Google ML Kit 的 Pod 依赖与按需模型下载，提供语言包下载、删除和就绪状态；断网插卡及端上优先使用该 SDK 的状态。",
+        "documents": [
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-7，需求 L2357–L2744】12.3 端上模型未就绪时的云端回退",
+        "reason": "默认在线引擎为火山引擎文本翻译；按原文接入主机、凭证/签名和请求协议，端上未就绪时回退云端。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-7，需求 L2357–L2744】12.6 端上模型包目录、语言覆盖及与 315 语言的映射",
+        "reason": "端上模型与支持语言按 Google ML Kit 文档映射；profiles_r29.json 的 59 对仅作参考，不承诺 315 个语言 case 全量支持。",
+        "documents": [
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-8，需求 L2745–L3150】§12.7 离线语言包下载失败与幂等分支",
+        "reason": "按指定 Google ML Kit 管理语言包下载，用其已存在、不支持、失败状态映射三条文案；不更换引擎。",
+        "documents": [
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-8，需求 L2745–L3150】§12.9 无网络时端上 MLKit 翻译仍可用",
+        "reason": "已下载离线模型即可本地翻译；沿用指定 ML Kit，不因无网或临时下载失败判为缺失。",
+        "documents": [
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-8，需求 L2745–L3150】§13.9.2 文章语言切换后的译文缓存与异步翻译",
+        "reason": "在线默认走火山文本翻译；离线回退 Google ML Kit，缓存失效与刷新由本地实现。",
+        "documents": [
+          "翻译/火山引擎翻译.md",
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-9，需求 L3151–L3522】Winback（召回优惠）的 Shortcut 触发入口，§14.2",
+        "reason": "挽留体系文档涵盖特惠促销入口，以及把特惠商品加入宿主 App 的商品列表，可作为 `winback_shortcut` 召回付费墙的接入依据；Shortcut 触发与配置读取按原需求接线。",
+        "documents": [
+          "其他/挽留体系.md"
+        ]
+      },
+      {
+        "requirement": "【req-10，需求 L3523–L3894】15.18 键盘设置引导第1–3步（添加键盘、完全访问、选择键盘）及键盘扩展依赖",
+        "reason": "引导页视频、图片与 Settings.bundle 为本地；第1–3步需真实键盘扩展，按该文档配置键盘 target、App Group 与完全访问联网，引导页仅做跳转说明。",
+        "documents": [
+          "翻译/键盘翻译-自翻自插.md"
+        ]
+      },
+      {
+        "requirement": "【req-10，需求 L3523–L3894】16.2/16.3/16.5 Apple Watch 在线文本翻译与语言列表",
+        "reason": "Watch 无离线包，翻译走在线接口；按固定规则默认在线引擎用火山引擎，语言码取该文档支持集合，Google/Microsoft 仅按配置作可选；订阅校验原文未启用待确认。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-12，需求 L4099–L4253】19.6 语音输入与识别（D-VOI-01～03、08、12）",
+        "reason": "提供 iOS 离线流式识别 SDK、Pod、麦克风权限、音频会话与模型下载，可承接语音采集和识别；云端静音阈值、轮询间隔需在该链路上另行配置。",
+        "documents": [
+          "翻译/离线语音识别.md"
+        ]
+      },
+      {
+        "requirement": "【req-12，需求 L4099–L4253】19.6 对话文本翻译与 19.13 在线语言码表（D-VOI-11 依赖的翻译链路、D-GLB-05）",
+        "reason": "项目固定默认在线翻译方案；文档含提交翻译任务、配置获取、签名和语言代码，作为对话翻译的在线引擎及在线码表依据。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【req-12，需求 L4099–L4253】19.8 离线翻译、模型与语言包下载（D-OFF-01～04、07；D-GLB-05 离线码表）",
+        "reason": "指定 Google ML Kit 离线方案，含 Pod、模型下载、语言包管理和支持语言映射；用于离线翻译、下载后重试及离线码表裁剪。",
+        "documents": [
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/百度图片翻译.md】§8.6.4 相机取景、裁剪与识别中的流程（图像翻译请求）【req-5，需求 L1584–L2003】",
+        "reason": "Key：app.ip:8089/baidu/security/token（guid+ts 签名、AES 解密）；图片接口 fanyi-api.baidu.com/api/trans/sdk/picture；JPEG≤4MB、30–4096px、3:1 内；原图 MD5 参与签名，multipart 字段 image；from=auto、paste=1、needIntervene=0、version=3、cuid=APICUID、mac=mac、salt 10 位；同步单次、失败不自动重试。",
+        "documents": [
+          "翻译/百度图片翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/百度图片翻译.md】§8.8.2 相机结果页的译文与音译展示【req-5，需求 L1584–L2003】",
+        "reason": "结果页用 data.sumSrc/sumDst 展示原文与译文；整图贴合取 data.pasteImg，由展示层 Base64 解码并处理失败；成功需 error_code==\"0\" 且 pasteImg 非空；音译以接口实际返回为准，不另造参数。",
+        "documents": [
+          "翻译/百度图片翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/百度图片翻译.md】接入文档及公共依赖",
+        "reason": "各原文片段累计确认；协议与配置按完整快照落实",
+        "documents": [
+          "翻译/百度图片翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/谷歌离线翻译.md】§5.2 离线翻译与语言包插卡（需求 L691–L1130）",
+        "reason": "按文档接入 GoogleMLKit/Translate 8.0.0，复用 Translator，校验源语言和目标语言包，并按需下载模型；离线和网络降级都使用这一端侧引擎。",
+        "documents": [
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/谷歌离线翻译.md】§12.1–12.5 离线语言包下载、状态与端上优先（需求 L2357–L2744）",
+        "reason": "文档覆盖模型下载、downloaded/downloading/notDownloaded/unsupported 状态、refresh 与轮询超时；删除调用原文未列出，须按 ML Kit 实际 API 核实。以下载状态和端上翻译链路为依据。",
+        "documents": [
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/谷歌离线翻译.md】§12.6 端上模型语言覆盖及与 315 语言的映射（需求 L2357–L2744）",
+        "reason": "文档要求以 TranslateLanguage.allLanguages() 的实际支持集为准；业务语言与 ML Kit 非一一对应，只映射可用语言，不承诺 315 语言全量支持，也不更换引擎。",
+        "documents": [
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/谷歌离线翻译.md】§12.7 离线语言包下载失败与幂等分支（需求 L2745–L3150）",
+        "reason": "按 ML Kit 的下载状态与异常做幂等处理，区分已下载、不支持、下载失败等路径并返回可读错误；不新增服务端接口。",
+        "documents": [
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/谷歌离线翻译.md】§12.9 无网络时端上 MLKit 翻译仍可用（需求 L2745–L3150）",
+        "reason": "已下载模型可通过 Translator.translate 在端侧完成翻译；沿用指定 ML Kit，不因无网或临时下载失败判定能力缺失。",
+        "documents": [
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/谷歌离线翻译.md】§13.9.2 文章语言切换后的离线回退与异步翻译（需求 L2745–L3150）",
+        "reason": "本文档只支撑离线回退：已下载模型可异步翻译；在线默认火山文本翻译、译文缓存及失效刷新不在本文档，由对应接口和本地实现补齐。",
+        "documents": [
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/谷歌离线翻译.md】§19.8 离线翻译、模型与语言包下载（D-OFF-01～04、07；D-GLB-05）（需求 L4099–L4253）",
+        "reason": "以 GoogleMLKit/Translate Pod、按需模型下载及 allLanguages 支持集作为离线接入依据；离线码表按实际支持语言收敛，不扩为全量承诺。",
+        "documents": [
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/谷歌离线翻译.md】接入文档及公共依赖",
+        "reason": "各原文片段累计确认；协议与配置按完整快照落实",
+        "documents": [
+          "翻译/谷歌离线翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/火山引擎翻译.md】§5.2、§5.11 首页 Translate 主流程与在线文本翻译",
+        "reason": "默认在线文本翻译。纯 HTTP，无 SDK/Pod；POST 主机:8089/huoshan/common/request，bodyJson 传 TextList/TargetLanguage；响应 Base64 解码后取 data.TranslationList；按1-16条、5000字符分片；No Retry，失败仅手动重试；主机取 app.ip。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/火山引擎翻译.md】§6.8 建议词的文本翻译与条数校验",
+        "reason": "仅覆盖建议词生成后的翻译与条数核对：按1-16条/5000字符分批，译文按顺序对应；条数对照 ai_suggestions_* 配置。AI 生成链不在本文档，另行复核。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/火山引擎翻译.md】§8.7-8.8 OCR 识别文本的在线翻译",
+        "reason": "OCR 识别后的文本按目标语言提交；已知源语言传 SourceLanguage，自动识别则省略。本文档只负责翻译，OCR/相机识别按对应能力实现。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/火山引擎翻译.md】§8.8.2 相机结果页补充文本翻译与译文展示",
+        "reason": "图片翻译主译文不由本文档产生；仅补充文本走 TextList 翻译。音译无独立请求参数，按响应实际字段展示，不臆造。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/火山引擎翻译.md】§9 AR 卡片文本翻译",
+        "reason": "识别框文本按目标语言批量提交并回填卡片；AR 会话、帧节流、检测框及付费门槛按 AR 文档和权益规则另行落实，本文档不覆盖。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/火山引擎翻译.md】§10.1-10.2 语音识别文本的在线翻译",
+        "reason": "系统语音识别所得文本交本文档翻译；不覆盖语音识别与 OpenAI 云端通路。后者模型未明确；若属 GPT 系列则受固定规则禁止，未核实前不接入。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/火山引擎翻译.md】§12.3 端上模型未就绪时的云端文本翻译回退",
+        "reason": "端上模型未就绪时改走在线文本翻译；失败按单次失败返回，用户可手动重试，不自动重试；不改变端上模型方案。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/火山引擎翻译.md】§13.9.2 文章语言切换的在线译文与异步刷新",
+        "reason": "在线默认火山文本翻译并缓存译文，离线回退谷歌 ML Kit；缓存失效、异步刷新由本地实现。接口失败不删除功能，按重试/恢复处理。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/火山引擎翻译.md】§16.2/16.3/16.5 Apple Watch 在线文本翻译与语言列表",
+        "reason": "Watch 无离线包时调用在线接口；语言码限本文档36种并做显示名映射。订阅校验原文未明确，接入前按权益规则核实，不擅自增加门槛。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/火山引擎翻译.md】§19.6 对话文本翻译与 §19.13 在线语言码表",
+        "reason": "对话文本按1-16条批量提交，译文按 TranslationList 顺序回填；在线语言码表取本文档36种，未知码不猜测映射。",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/火山引擎翻译.md】接入文档及公共依赖",
+        "reason": "各原文片段累计确认；协议与配置按完整快照落实",
+        "documents": [
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/键盘翻译-自翻自插.md】15.18 键盘设置引导第1–3步（添加键盘、完全访问、选择键盘）及键盘扩展依赖（需求 L3523–L3894）",
+        "reason": "按文档配置键盘 Target、App Group、RequestsOpenAccess=true 与 NSExtensionPointIdentifier，并链接 librime；引导页仅跳转系统设置说明开启完全访问，候选与 Session 恢复按原文实现。",
+        "documents": [
+          "翻译/键盘翻译-自翻自插.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/键盘翻译-自翻自插.md】接入文档及公共依赖",
+        "reason": "各原文片段累计确认；协议与配置按完整快照落实",
+        "documents": [
+          "翻译/键盘翻译-自翻自插.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/离线语音识别.md】19.6 语音输入与识别（D-VOI-01～03、08、12），需求 L4099–L4253",
+        "reason": "原文提供端侧离线流式识别完整方案：优先 Apple Speech，报错时在同一会话回退 sherpa-onnx；含 SPM sherpa-onnx 1.13.7、模型 tar.bz2 流式安装与校验、麦克风与 Speech 权限门禁、会话 UUID 及 3 秒稳定计时，可承接语音采集与识别。",
+        "documents": [
+          "翻译/离线语音识别.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/离线语音识别.md】接入文档及公共依赖",
+        "reason": "各原文片段累计确认；协议与配置按完整快照落实",
+        "documents": [
+          "翻译/离线语音识别.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/实时拍照翻译（AR相机翻译）.md】§8.6.4 相机取景、裁剪与识别流程（需求 L1584–L2003）",
+        "reason": "按照 AR 文档接入相机权限与设备校验，串行停止 AVCaptureSession 后再建立 ARSession，并使用 FrozenCapture 保证同一帧的几何信息，同时以最终上传图的 pixelSize 归一化；上传压缩、鉴权、块坐标沿用百度图片翻译。",
+        "documents": [
+          "翻译/实时拍照翻译（AR相机翻译）.md",
+          "翻译/百度图片翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/实时拍照翻译（AR相机翻译）.md】§9 AR 实时翻译的会话、检测循环与卡片翻译（需求 L1584–L2003）",
+        "reason": "按照 AR 文档实现稳定检测、位移阈值、20cm/双击/切换语言重识别、用 generation 防止旧结果回贴以及退出清理；块译文与四点坐标按百度图片翻译处理，并处理四点排序、绕序和逐块贴图，缺失时回退到纹理；卡片文本用火山引擎。",
+        "documents": [
+          "翻译/实时拍照翻译（AR相机翻译）.md",
+          "翻译/百度图片翻译.md",
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/实时拍照翻译（AR相机翻译）.md】接入文档及公共依赖",
+        "reason": "各原文片段累计确认；协议与配置按完整快照落实",
+        "documents": [
+          "翻译/实时拍照翻译（AR相机翻译）.md",
+          "翻译/百度图片翻译.md",
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/AI多模型文本翻译.md】翻译模型选择与模型按钮（§5.9、§5.14，需求 L691–L1130）",
+        "reason": "翻译任务按 model 传所选模型，模型名称、图标及付费标识由配置下发；默认在线引擎按固定规则用火山引擎，GPT 系列值剔除，仅保留非 GPT 模型。",
+        "documents": [
+          "翻译/AI多模型文本翻译.md",
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/AI多模型文本翻译.md】§6.6.3 提示词硬约束：翻译/重生成/fixGrammar（需求 L1131–L1150）",
+        "reason": "翻译与重生成走多模型文本翻译，fixGrammar 走语法纠错；语言、语气、长度及“全新变体”约束须写入请求可用的提示词字段，以两文档原文复核。",
+        "documents": [
+          "翻译/AI多模型文本翻译.md",
+          "翻译/AI语法纠错.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/AI多模型文本翻译.md】§7.1–7.6 AI 对话六类请求、SSE、追问与重试（需求 L1218–L1375）",
+        "reason": "reply/群聊及 SSE 分块解析按 AI 问答流式文档；translate/regenerate 按多模型文本翻译；proofread/tone/length 按语法纠错；追问复用聊天网络层，重试复用同一请求参数。",
+        "documents": [
+          "其他/AI问答.md",
+          "翻译/AI多模型文本翻译.md",
+          "翻译/AI语法纠错.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/AI多模型文本翻译.md】接入文档及公共依赖",
+        "reason": "各原文片段累计确认；协议与配置按完整快照落实",
+        "documents": [
+          "翻译/AI多模型文本翻译.md",
+          "翻译/火山引擎翻译.md",
+          "翻译/AI语法纠错.md",
+          "其他/AI问答.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/AI语法纠错.md】§5.2 写作工具语法纠错（proofread）；需求 L691–L1130 与本接口文件 2/2 片",
+        "reason": "先以 form-data 提交 POST /ai/question（guid、bid、msg、model、locale、is_stream=0）取问题 ID，再以 JSON 传 id 轮询 /ai/answer，status 0 继续、1 完成、2 错误；响应前 16 位作 Key/IV 做 AES-CBC 解密。",
+        "documents": [
+          "翻译/AI语法纠错.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/AI语法纠错.md】§6.6.3 fixGrammar 提示词硬约束；需求 L1131–L1150",
+        "reason": "仅有语法纠错模板，无独立修正参数；待处理句拼入 msg，约束只输出纠正句、不解释、不扩写，轮询至 status=1 取结果。",
+        "documents": [
+          "翻译/AI语法纠错.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/AI语法纠错.md】接入文档及公共依赖",
+        "reason": "Host 取项目信息.json 的 app.ip，端口 8110；无需认证；model 仅 doubao/deepseek1；需 CryptoSwift 做 AES-CBC 解密，轮询设最大次数并处理错误/重试。",
+        "documents": [
+          "翻译/AI语法纠错.md"
+        ]
+      },
+      {
+        "requirement": "【接口 翻译/AI语法纠错.md】接入文档及公共依赖",
+        "reason": "各原文片段累计确认；协议与配置按完整快照落实",
+        "documents": [
+          "翻译/AI语法纠错.md"
+        ]
+      },
+      {
+        "requirement": "【接口 其他/挽留体系.md】Winback（召回优惠）的 Shortcut 触发入口与召回付费墙，§14.2（需求 L3151–L3522）",
+        "reason": "该文档规定了如何把特惠促销商品加入订阅 SDK 的商品列表、如何按产品 ID 购买，以及 50201/50202/50203 事件的上报和失败、取消分支；召回付费墙沿用这套购买与上报链路，因此需要已提供的特惠产品 ID 与订阅类型。Shortcut 触发由系统 App Intents 在本地实现。",
+        "documents": [
+          "其他/挽留体系.md"
+        ]
+      },
+      {
+        "requirement": "【接口 其他/挽留体系.md】接入文档及公共依赖",
+        "reason": "各原文片段累计确认；协议与配置按完整快照落实",
+        "documents": [
+          "其他/挽留体系.md"
+        ]
+      },
+      {
+        "requirement": "【接口 其他/AI问答.md】AI 译文变体、重新生成、语境信息、音译（§5.5、§5.6、§6.1–6.5，需求 L691–L1130）",
+        "reason": "该文档提供第三方配置获取、AES-256-CBC 解密与 Chat Completions SSE 解析，请求按 §6.2 携带 guid、ts、sign；模型限 deepseek、doubao，思考内容与正文按字段分流，max_tokens 按补充建议设置。",
+        "documents": [
+          "其他/AI问答.md"
+        ]
+      },
+      {
+        "requirement": "【接口 其他/AI问答.md】AI 对话六类请求、SSE、追问与重试（§7.1–7.6，需求 L1131–L1583、L1218–L1375）",
+        "reason": "reply、群聊、SSE 分块、追问与重试按该文档实现，并须保留空行分帧；translate、regenerate 依赖多模型翻译，proofread、tone、length 依赖语法纠错；图文提问图片经 OSS 上传，打点复用统一上报 60301–60313。",
+        "documents": [
+          "其他/AI问答.md",
+          "翻译/AI多模型文本翻译.md",
+          "翻译/AI语法纠错.md",
+          "媒体/阿里OSS-CocoaPods接入指南.md"
+        ]
+      },
+      {
+        "requirement": "【接口 其他/AI问答.md】接入文档及公共依赖",
+        "reason": "各原文片段累计确认；协议与配置按完整快照落实",
+        "documents": [
+          "其他/AI问答.md",
+          "翻译/AI多模型文本翻译.md",
+          "翻译/AI语法纠错.md",
+          "媒体/阿里OSS-CocoaPods接入指南.md"
+        ]
+      },
+      {
+        "requirement": "【接口 媒体/阿里OSS-CocoaPods接入指南.md】AI 对话图文提问的图片上传及访问地址（§7.1–7.6，需求 L1131–L1583）",
+        "reason": "图文提问的图片经 OSS 上传，返回 objectKey 或签名 URL；按文档用 STS 临时凭证初始化客户端，上传后获取访问地址，供对话请求使用。",
+        "documents": [
+          "媒体/阿里OSS-CocoaPods接入指南.md"
+        ]
+      },
+      {
+        "requirement": "【接口 媒体/阿里OSS-CocoaPods接入指南.md】接入文档及公共依赖（CocoaPods、STS）",
+        "reason": "文档指定 pod 'AliyunOSSiOS'（2.10.19+）与 CocoaPods 集成，安装后须用 .xcworkspace 构建；STS 凭证、bucket、endpoint 从配置接口获取，主机读项目信息.json 的 app.ip。",
+        "documents": [
+          "媒体/阿里OSS-CocoaPods接入指南.md"
+        ]
+      },
+      {
+        "requirement": "【接口 媒体/阿里OSS-CocoaPods接入指南.md】接入文档及公共依赖",
+        "reason": "各原文片段累计确认；协议与配置按完整快照落实",
+        "documents": [
+          "媒体/阿里OSS-CocoaPods接入指南.md"
+        ]
+      },
+      {
+        "requirement": "【接口 其他/AI问答非SSE版.md】§6.8 建议词 AI 生成、翻译与条数校验（需求 L1190–1215）",
+        "reason": "建议词属于短文本生成，仅走文本问答：用 form-data 提交 POST /ai/question（is_stream=0）取得问题 ID，再以 raw JSON 轮询 POST /ai/answer 至 status=1；响应用 CryptoSwift 做 AES-CBC 解密；主机取 项目信息.json 的 app.ip，guid/bid 来源待核实；翻译按火山引擎文档。",
+        "documents": [
+          "其他/AI问答非SSE版.md",
+          "翻译/火山引擎翻译.md"
+        ]
+      },
+      {
+        "requirement": "【接口 其他/AI问答非SSE版.md】接入文档及公共依赖",
+        "reason": "各原文片段累计确认；协议与配置按完整快照落实",
+        "documents": [
+          "其他/AI问答非SSE版.md",
+          "翻译/火山引擎翻译.md"
+        ]
+      }
+    ],
+    "unmatched": [
+      "【req-1，需求 L1–L289】本块无需 API 接入，按原需求本地实现；远程主题色拉取无接口文档，采用本地兜底与持久化。",
+      "【req-2，需求 L290–L690】本块无需 API 接入，按原需求本地实现",
+      "【req-3，需求 L691–L1130】AI TTS（§5.4/§10.3）暂无对应接入文档；Apple TTS 用系统 AVSpeechSynthesizer 本地实现，AI 路由待有依据再接入，不删除朗读功能。",
+      "【req-3，需求 L691–L1130】远程配置下发（§5.14）原文只给出键名和本地 unknown 值，未给出配置源、接口和签名；需在公共配置依赖复核中补齐，不能自造取值。",
+      "【req-4，需求 L1131–L1583】云端 OCR（Google/Microsoft）暂无对应接口文档及密钥配置来源；端上 OCR 走 Google MLKit TextRecognition 端侧 SDK，不计缺失，云端部分待统一复核，不作为删除依据。",
+      "【req-6，需求 L2004–L2356】AI 语音合成（OpenAITTSService：tts1/tts1hd、6 种音色、5 种格式、String 速度、文本缓存）尚无匹配的 TTS 接口文档，端点、鉴权和远程配置获取方式未明确，需补充原文。",
+      "【req-6，需求 L2004–L2356】对话翻译实时链路（WebSocket JSON snake_case、音频事件/帧、会话状态、错误与超时）的端点与协议 unknown，尚无匹配的实时对话接口文档，需补充原文；不以离线识别或会议同传文档直接替代。",
+      "【req-7，需求 L2357–L2744】阅读模式 MEANING 语境信息：目前仅知由 contextualInfoService 拉取，缺少接口、参数与配置文档，待补齐后再接入。",
+      "【req-7，需求 L2357–L2744】阅读模式 OpenAI TTS 朗读：尚无接口文档与配置获取方式，待补齐后再接入，不据此删除功能。",
+      "【req-8，需求 L2745–L3150】§13.4/§13.8 新闻流、频道与搜索接口：索引无新闻 API 文档，原文网关和 apiKey 属原应用身份；缓存时长/节流阈值亦为 unknown，不能照搬接入。",
+      "【req-8，需求 L2745–L3150】§12.10 PowerSync 本地库及远程配置：无对应接入文档，不据此新增同步供应商。",
+      "【req-8，需求 L2745–L3150】§14.1 订阅付费墙由 AUM 框架承载：本块仅说明承载层级，无 AUM/订阅接入文档，不据此引入框架。",
+      "【req-9，需求 L3151–L3522】`winback_shortcut` 等远程配置、服务端下发价、订阅状态刷新、兑换码校验，以及商品 ID、默认价、试用期（3 天与 7 天口径不一致）均无对应接口原文或需项目方定稿，接入条件未明确，不猜测、不沿用原 IPA。",
+      "【req-10，需求 L3523–L3894】16.2 Watch 端 GoogleSpeechToText 语音识别无对应接入文档；离线语音识别方案是否支持 watchOS 待复核，不擅自更换供应商。",
+      "【req-11，需求 L3895–L4098】本块无需 API 接入，按原需求本地实现",
+      "【req-12，需求 L4099–L4253】19.6 D-VOI-11：实时对话 WebSocket 端点与协议无匹配文档，原文要求自建；现有翻译文档不能替代。",
+      "【req-12，需求 L4099–L4253】19.9 新闻：新闻内容、频道、搜索接口无匹配文档，D-NEW-01～04 的缓存、频道与分页暂无接入依据。",
+      "【req-12，需求 L4099–L4253】19.6 D-VOI-13/14：AI 语音音色、模型名及语言排除配置无匹配文档；系统语音仅作 D-VOI-04 降级，不能据此删除 AI 音色需求。",
+      "【req-12，需求 L4099–L4253】19.13 D-GLB-03 / 19.10 D-THM-02：远程配置与主题下发无匹配文档；需项目自有配置源，当前无接口原文。",
+      "【req-13，需求 L4254–L4274】本块无需 API 接入，按原需求本地实现",
+      "【接口 翻译/会议同传.md】FaceTime/SharePlay 通话翻译实时语音链路暂无匹配 API 文档；需按原需求另行核实 WebSocket 实时链路及 FaceTimeMessage 的接入依据。",
+      "【req-10，需求 L3523–L3894】17.4 FaceTime/SharePlay 通话翻译实时语音链路：候选 翻译/会议同传.md 未采用，功能仍须按原需求实现，不构成删除授权；具体原因见该文档的复核记录",
+      "【接口 翻译/火山引擎翻译.md】§10.1-10.2 的 OpenAI 云端语音识别通路：原文未给出模型，若属 GPT 系列则被固定规则禁止；未核实前无接入依据，系统识别文本仍可走火山翻译。",
+      "【接口 翻译/AI多模型文本翻译.md】模型名称、图标及付费标识的配置下发接口：现有文档未覆盖，需按项目配置获取方式核实后再接入，不猜测字段。",
+      "【接口 翻译/AI语法纠错.md】§5.2 写作工具改写（rewrite）与回复（reply）：本文档仅定义纠错模板与同步轮询，未定义改写动作、对话上下文或 SSE；不据此判缺失，留待按原需求复核 其他/AI问答.md。"
+    ],
+    "conflicts": [
+      {
+        "requirement": "【req-1，需求 L1–L289】平台与设备（§1.3：iPhone+iPad、iPad 分栏与全方向）",
+        "document": "AGENTS.md",
+        "detail": "原文要求 UIDeviceFamily=[1,2] 并适配 iPad 分栏；固定规则强制所有 iOS target 仅声明 iPhone，工程配置与接入不得以 iPad 布局为前提。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-1，需求 L1–L289】翻译服务供应商与凭据（§1.5、§2）",
+        "document": "AGENTS.md",
+        "detail": "原文将 Google Cloud Translation／Microsoft Translator 列为待自备服务；固定规则要求默认在线文本翻译使用火山引擎方案，已有匹配文档须优先，不得沿用原供应商。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-3，需求 L691–L1130】翻译引擎调度与错误分类（§5.11.1、§5.11.5）",
+        "document": "AGENTS.md",
+        "detail": "原文将请求类型 0、1 分派给 Google Cloud 和 Microsoft，并保留两家 API Key 错误；固定规则要求默认在线使用火山、离线使用 Google ML Kit。接入按固定方案，Microsoft 无文档路径按移除授权另行记录。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-4，需求 L1131–L1583】§7.2.1/§7.2.3/§7.7.1 AI 对话与 ChatGPT 直连通道",
+        "document": "AGENTS.md",
+        "detail": "固定规则禁用 GPT 系列并清理相关选项、调用与宣传；原文的 ChatGPTStreamHandler、ChatGPTService、Command/Instruction 直连及 gpt/chatgpt.svg、openai-borderless.svg 素材不得接入，OpenAI 兼容协议可保留但须指向非 GPT 模型。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-5，需求 L1584–L2003】§8.6.4 与 §9.7.3 的 iPad 分栏占位",
+        "document": "AGENTS.md",
+        "detail": "原文要求出现 splitViewPlaceholder/splitView 分栏占位，固定规则限定 TARGETED_DEVICE_FAMILY=\"1\" 仅 iPhone；不得扩大设备支持，按 iPhone 实现。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-5，需求 L1584–L2003】§8.6.4、§8.9 与 §9.5 的可见文案",
+        "document": "AGENTS.md",
+        "detail": "原文含 Back、Translate、Camera access denied、Full screen required、No internet connection 等英文可见文案，固定规则要求全部简体中文；接入时本地化，不照搬英文。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-8，需求 L2745–L3150】§13.3.5/§13.12 文章朗读",
+        "document": "AGENTS.md",
+        "detail": "§13.3.5 明确三条朗读事件不得实现，§13.12 又称已确认 OpenAI TTS；固定规则要求不扩大范围、不擅自新增供应商，须澄清后再接入。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-8，需求 L2745–L3150】§12.7/§13.3.2/§13.8 错误、空态与下载文案",
+        "document": "AGENTS.md",
+        "detail": "原文指定英文文案；固定规则要求所有用户可见文案为简体中文，接入时须本地化，不能直接展示英文。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-9，需求 L3151–L3522】欢迎付费墙（首次启动展示），§14.2",
+        "document": "AGENTS.md",
+        "detail": "需求将欢迎付费墙列为首次启动独立入口，固定规则要求首次引导固定 3 页且第 3 页即订阅页；两者会形成重复订阅呈现，接入时应合并至第 3 页，不新增独立欢迎付费墙。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-10，需求 L3523–L3894】16.2 Apple Watch 在线翻译引擎与密钥注入",
+        "document": "AGENTS.md",
+        "detail": "原文 Watch 用 Google/Microsoft 处理器，密钥从 Info.plist 加密字段（AIRGoogleApiKey/AIRMicrosoftTranslationApiKey）解密注入；固定规则指定火山引擎为默认在线翻译方案、第三方凭据按配置接口获取，Watch 需改为火山引擎并调整密钥来源。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-11，需求 L3895–L4098】§17.11.2 麦克风与语音识别权限用途说明",
+        "document": "AGENTS.md",
+        "detail": "原文权限用途文案为英文（We use the microphone…/This app uses Speech recognition…），与界面及权限说明统一使用简体中文的固定规则冲突；接入时须改为中文用途说明，权限能力本身不变。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-11，需求 L3895–L4098】§19.1 D-BIZ-02 免费额度计数器持久化",
+        "document": "AGENTS.md",
+        "detail": "建议默认值提出额度“账号侧同步（复用 Person 模型）”，与不实现任何应用账号登录/注册及认证依赖的固定规则冲突；接入时仅本地持久化，不引入账号体系。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-12，需求 L4099–L4253】19.13 D-GLB-04 多语言界面及 19.6/19.7/19.8/19.12 英文提示文案",
+        "document": "AGENTS.md",
+        "detail": "固定规则要求用户可见文案统一简体中文且不提供英文回退；41 locale 方案及 Switching to Default Mode soon、Clear history、No internet connection 等英文提示需改为中文。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-12，需求 L4099–L4253】19.10 D-SET-04 设备详情展示账号 ID",
+        "document": "AGENTS.md",
+        "detail": "固定规则禁止应用账号登录及账号相关界面；设备详情不应依赖或展示账号 ID，需改为无账号的设备与版本信息。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【接口 翻译/百度图片翻译.md】§8.6.4 相机取景、裁剪与识别中的流程",
+        "document": "翻译/百度图片翻译.md",
+        "detail": "本文仅定义图片翻译请求与响应，不含相机采集、文字检测、裁剪及 AR 贴合；该段流程由实时拍照翻译文档覆盖，不能据此判缺失或删除。"
+      },
+      {
+        "requirement": "【接口 翻译/百度图片翻译.md】§8.8.2 相机结果页的译文与音译展示",
+        "document": "翻译/百度图片翻译.md",
+        "detail": "现有片段未定义音译字段；音译展示须以完整原文实际返回为准，不自造参数，也不据此删除该展示。"
+      },
+      {
+        "requirement": "【接口 翻译/谷歌离线翻译.md】§12.1–12.5、§13.9.2 端上优先与断网/离线回退",
+        "document": "翻译/谷歌离线翻译.md",
+        "detail": "文档 §9 规定默认在线、仅用户主动开启离线才走 ML Kit，且离线失败不静默降级；需求含“端上优先/断网降级”，触发顺序与失败回退方式须按原文核对，不得静默改产品行为。"
+      },
+      {
+        "requirement": "【接口 翻译/会议同传.md】17.4 FaceTime/SharePlay 通话翻译实时语音链路",
+        "document": "翻译/会议同传.md",
+        "detail": "该文档定义会议同传及其记录详情、权限、额度与打点，未覆盖 FaceTime/SharePlay、WebSocket snake_case 链路或 FaceTimeMessage，不能据此接入。"
+      },
+      {
+        "requirement": "【接口 翻译/实时拍照翻译（AR相机翻译）.md】§9 AR 实时翻译的状态文案与本地化",
+        "document": "AGENTS.md",
+        "detail": "AR 文档要求把状态文案纳入本地化，并至少验证基础语言和英文；固定规则要求所有用户可见文案统一使用简体中文。接入时按固定规则仅提供简体中文，不新增英文界面。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【接口 翻译/实时拍照翻译（AR相机翻译）.md】§8.6.4/§9 AR 空间贴合与异常场景验收",
+        "document": "AGENTS.md",
+        "detail": "AR 文档要求真机空间贴合及异常场景验收；固定规则限定为静态验证。接入以源码、编译和静态证据为准，真机项记为运行期未验证，不作为接入阻塞。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【接口 翻译/AI多模型文本翻译.md】§6.6.3 提示词硬约束：翻译/重生成",
+        "document": "翻译/AI多模型文本翻译.md",
+        "detail": "接口仅有 word、from、to、model 等参数，无独立提示词字段；语气、长度及“全新变体”约束无法按需求写入提示词，需按原文确认并入 word 或由语法纠错接口承载。"
+      },
+      {
+        "requirement": "【接口 翻译/AI多模型文本翻译.md】翻译模型选择与默认在线引擎",
+        "document": "翻译/AI多模型文本翻译.md",
+        "detail": "model 仅列 gpt4omini、gpt4o、gpt4、deepseek1、doubao，未含火山引擎模型值，且示例以 gpt4omini 为默认；与固定规则默认在线引擎用火山引擎不符，需按火山引擎文档接入默认引擎。"
+      },
+      {
+        "requirement": "【接口 翻译/AI多模型文本翻译.md】翻译模型选择与模型按钮",
+        "document": "AGENTS.md",
+        "detail": "固定规则禁用 GPT 系列模型并须清理相关模型选项与默认配置；本接口 model 含 gpt4omini/gpt4o/gpt4，接入时须剔除这些选项并避免隐藏入口后仍调用，不删除翻译功能。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【接口 翻译/AI语法纠错.md】语法纠错/润色的模型选择",
+        "document": "AGENTS.md",
+        "detail": "文档模型表含 gpt35、gpt4、gpt4o、gpt4omini，与禁用 GPT 系列冲突；请求 model 仅取 doubao 或 deepseek1，不接入 GPT 模型。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【接口 翻译/AI语法纠错.md】§6.6.3 翻译/重生成",
+        "document": "翻译/AI语法纠错.md",
+        "detail": "本文档未定义翻译、重生成、多语言目标参数或 SSE，仅覆盖纠错轮询；这两项不能据此接入，须按 翻译/AI多模型文本翻译.md 复核。"
+      },
+      {
+        "requirement": "【接口 其他/挽留体系.md】Winback 召回优惠 Shortcut 入口的付费墙展示位置，§14.2",
+        "document": "其他/挽留体系.md",
+        "detail": "文档 Step 3 只在已有特惠价格展示页面或区域时接入，并且明确不新增页面或价格区域；如果 §14.2 的 Shortcut 召回页需要新增特惠价格区域，那么这个接入位置就会与该约束冲突。接线前须按原文确认，不能静默新增或删除入口。"
+      },
+      {
+        "requirement": "【接口 媒体/阿里OSS-CocoaPods接入指南.md】AI 对话图文提问的图片上传",
+        "document": "AGENTS.md",
+        "detail": "文档示例硬编码 checkKey（默认 O6CaXkLB）、bucket/endpoint 及示例地址；固定规则要求主机读 app.ip，凭据和第三方配置走配置接口，不得照搬示例值。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【接口 媒体/阿里OSS-CocoaPods接入指南.md】STS 凭证获取与传输安全",
+        "document": "媒体/阿里OSS-CocoaPods接入指南.md",
+        "detail": "示例 STS 地址为 http://{域名}:8097/...，同文又要求 HTTPS；协议、端口、路径须以接口原文和配置为准，不能默认 8097 或明文传输。"
+      },
+      {
+        "requirement": "【接口 媒体/阿里OSS-CocoaPods接入指南.md】图片上传/下载封装",
+        "document": "媒体/阿里OSS-CocoaPods接入指南.md",
+        "detail": "示例中的 OSSManager、OSSClientConfiguration.default、downloadPublisher 是文档自定义封装，不是 AliyunOSSiOS 现成 API；须按实际安装的 2.10.19 接口实现并编译验证。"
+      },
+      {
+        "requirement": "【接口 其他/AI问答非SSE版.md】建议词生成所用模型",
+        "document": "其他/AI问答非SSE版.md",
+        "detail": "文档示例和默认参数使用 gpt4o，模型列表还包含 gpt35、gpt4、gpt4omini，这与固定规则“不使用 GPT 系列模型”冲突；须改用列表中的 deepseek1、doubao 等非 GPT 文本模型，不得照搬示例模型 ID。"
+      },
+      {
+        "requirement": "【接口 其他/AI问答非SSE版.md】请求必需参数 guid/bid",
+        "document": "其他/AI问答非SSE版.md",
+        "detail": "guid、bid 标为必填，但原文仅说明“自动在实际 App 内获取”，示例值 899889/58996 不可照搬；片段未说明各参数的实际来源，接入前须核实项目配置或取值来源，否则无法构造合法请求。"
+      },
+      {
+        "requirement": "【接口 其他/AI问答非SSE版.md】建议词输出格式与条数校验",
+        "document": "其他/AI问答非SSE版.md",
+        "detail": "原文未约定建议词的分隔格式、条数上限，也未说明 ai_suggestions_* 配置的读取方式；不能假定回答可直接拆分为指定条数，条数校验所依据的配置来源需要统一复核。"
+      },
+      {
+        "requirement": "【接口 其他/AI问答非SSE版.md】调试参数与请求约束",
+        "document": "AGENTS.md",
+        "detail": "示例含 ttss=1 调试标记，固定产品规则规定生产环境禁用；主机与端口须取自 项目信息.json，不得照搬示例地址或凭据。",
+        "source": "project-rule"
+      }
+    ],
+    "reviews": [
+      {
+        "document": "翻译/百度图片翻译.md",
+        "sha256": "b04216bcb6637e7be454ca6eca9dad6abe44066459a26fbc4132dfb6cb277ccd",
+        "status": "accepted",
+        "reason": "本文仅定义图片翻译请求与响应，不含相机采集、文字检测、裁剪及 AR 贴合；该段流程由实时拍照翻译文档覆盖，不能据此判缺失或删除。"
+      },
+      {
+        "document": "翻译/谷歌离线翻译.md",
+        "sha256": "b29fe447c0b1df8bb5ee0fc3e8f156e72c63bacbeb24730e8369545019f0582d",
+        "status": "accepted",
+        "reason": "文档 §9 规定默认在线、仅用户主动开启离线才走 ML Kit，且离线失败不静默降级；需求含“端上优先/断网降级”，触发顺序与失败回退方式须按原文核对，不得静默改产品行为。"
+      },
+      {
+        "document": "翻译/会议同传.md",
+        "sha256": "96c28b17b12bda459b2e664b5b9d5ffe65f3ead0977704b197d7f1ffeeddff6e",
+        "status": "rejected",
+        "reason": "该文档定义会议同传及其记录详情、权限、额度与打点，未覆盖 FaceTime/SharePlay、WebSocket snake_case 链路或 FaceTimeMessage，不能据此接入。"
+      },
+      {
+        "document": "翻译/火山引擎翻译.md",
+        "sha256": "a939c1658162fb1a8882f2d2023cc5e11841f000e3e9e3455143378229a9d9b1",
+        "status": "accepted",
+        "reason": "§10.1-10.2 的 OpenAI 云端语音识别通路：原文未给出模型，若属 GPT 系列则被固定规则禁止；未核实前无接入依据，系统识别文本仍可走火山翻译。"
+      },
+      {
+        "document": "翻译/键盘翻译-自翻自插.md",
+        "sha256": "5a41e3204fd7bc5539a72597493a21bb9f62d49494540c6d2c8938c735410d53",
+        "status": "accepted",
+        "reason": "按文档配置键盘 Target、App Group、RequestsOpenAccess=true 与 NSExtensionPointIdentifier，并链接 librime；引导页仅跳转系统设置说明开启完全访问，候选与 Session 恢复按原文实现。"
+      },
+      {
+        "document": "翻译/离线语音识别.md",
+        "sha256": "b0c7947df5569b0f7bd9f91b085ce051d37d89a973629a6ba5b0c7efb1d8520a",
+        "status": "accepted",
+        "reason": "原文提供端侧离线流式识别完整方案：优先 Apple Speech，报错时在同一会话回退 sherpa-onnx；含 SPM sherpa-onnx 1.13.7、模型 tar.bz2 流式安装与校验、麦克风与 Speech 权限门禁、会话 UUID 及 3 秒稳定计时，可承接语音采集与识别。"
+      },
+      {
+        "document": "翻译/实时拍照翻译（AR相机翻译）.md",
+        "sha256": "1ec5b99cdd1944063994a64531f45c172c9d5e36e3edbbaf9136b6ca78887f71",
+        "status": "accepted",
+        "reason": "按照 AR 文档接入相机权限与设备校验，串行停止 AVCaptureSession 后再建立 ARSession，并使用 FrozenCapture 保证同一帧的几何信息，同时以最终上传图的 pixelSize 归一化；上传压缩、鉴权、块坐标沿用百度图片翻译。"
+      },
+      {
+        "document": "翻译/AI多模型文本翻译.md",
+        "sha256": "1c31c4501c0e23b5cbc4b6aab63dfec9332d467e4343987b87e8037adb280db9",
+        "status": "accepted",
+        "reason": "接口仅有 word、from、to、model 等参数，无独立提示词字段；语气、长度及“全新变体”约束无法按需求写入提示词，需按原文确认并入 word 或由语法纠错接口承载。"
+      },
+      {
+        "document": "翻译/AI语法纠错.md",
+        "sha256": "771e7f3eb0c23a290185533d00f79d2cced78317ae3291833706a614078edd8d",
+        "status": "accepted",
+        "reason": "本文档未定义翻译、重生成、多语言目标参数或 SSE，仅覆盖纠错轮询；这两项不能据此接入，须按 翻译/AI多模型文本翻译.md 复核。"
+      },
+      {
+        "document": "其他/挽留体系.md",
+        "sha256": "6d512ed6704248d33269e7e5be0f3dadcc17da7647da25fbd6f77e10cdafb04d",
+        "status": "accepted",
+        "reason": "文档 Step 3 只在已有特惠价格展示页面或区域时接入，并且明确不新增页面或价格区域；如果 §14.2 的 Shortcut 召回页需要新增特惠价格区域，那么这个接入位置就会与该约束冲突。接线前须按原文确认，不能静默新增或删除入口。"
+      },
+      {
+        "document": "其他/AI问答.md",
+        "sha256": "6fa7f03606c68041b4825582381d8b5cec189b81de6c8a488dd73a1377d1849a",
+        "status": "accepted",
+        "reason": "该文档提供第三方配置获取、AES-256-CBC 解密与 Chat Completions SSE 解析，请求按 §6.2 携带 guid、ts、sign；模型限 deepseek、doubao，思考内容与正文按字段分流，max_tokens 按补充建议设置。"
+      },
+      {
+        "document": "媒体/阿里OSS-CocoaPods接入指南.md",
+        "sha256": "dcfe2d0b5dc2f7bbe33260e688d93207d52f0ac008e139cf3efc0114b6976060",
+        "status": "accepted",
+        "reason": "示例 STS 地址为 http://{域名}:8097/...，同文又要求 HTTPS；协议、端口、路径须以接口原文和配置为准，不能默认 8097 或明文传输。"
+      },
+      {
+        "document": "其他/AI问答非SSE版.md",
+        "sha256": "fd0f5ea0a2c0ee256b3ea2235bdfa1af932f6046676773d718f7f85e22695e94",
+        "status": "accepted",
+        "reason": "文档示例和默认参数使用 gpt4o，模型列表还包含 gpt35、gpt4、gpt4omini，这与固定规则“不使用 GPT 系列模型”冲突；须改用列表中的 deepseek1、doubao 等非 GPT 文本模型，不得照搬示例模型 ID。"
+      }
+    ]
+  }
+}
